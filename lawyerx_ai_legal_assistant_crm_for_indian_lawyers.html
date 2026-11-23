@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lawyerx — AI Legal Assistant &amp; CRM for Indian Lawyers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            obsidian: {
+              950: '#06080E',
+              900: '#0B0F19',
+              800: '#111827',
+              700: '#1A2234'
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#F5C451',
+              500: '#D4A024',
+              600: '#B48315'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #06080E;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(212, 160, 36, 0.16) 0%, rgba(6, 8, 14, 0) 70%),
+        radial-gradient(40% 35% at 85% 20%, rgba(56, 189, 248, 0.08) 0%, rgba(6, 8, 14, 0) 70%);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.85) 0%, rgba(11, 15, 25, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FEF3C7 0%, #F5C451 48%, #D4A024 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.65);
+      animation: pulseGold 2s infinite;
+    }
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(245, 196, 81, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0); }
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 shadow-lg shadow-gold-500/20">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M7 7l-3 7h6l-3-7z"></path>
+            <path d="M17 7l-3 7h6l-3-7z"></path>
+            <path d="M8 21h8"></path>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-lg font-bold tracking-tight text-white">Lawyerx</span>
+          <span class="hidden rounded-full border border-gold-400/30 bg-gold-400/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-gold-300 sm:inline-block">EARLY ACCESS</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#preview" class="transition hover:text-white">Preview</a>
+        <a href="#benefits" class="transition hover:text-white">Founding Benefits</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+        <button type="button" data-modal-open="about" class="transition hover:text-white">About Us</button>
+        <button type="button" data-modal-open="contact" class="transition hover:text-white">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#waitlist" class="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-obsidian-950 shadow-md shadow-gold-500/20 transition hover:bg-gold-300">
+          Join Waitlist
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-slate-300 transition hover:bg-white/5 hover:text-white md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-obsidian-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#preview" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Product Preview</a>
+        <a href="#benefits" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Founding Benefits</a>
+        <a href="#faq" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">FAQ</a>
+        <button type="button" data-modal-open="about" class="mobile-nav-link rounded-lg px-3 py-2 text-left hover:bg-white/5 hover:text-white">About Us</button>
+        <button type="button" data-modal-open="contact" class="mobile-nav-link rounded-lg px-3 py-2 text-left hover:bg-white/5 hover:text-white">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-glow grid-bg relative overflow-hidden border-b border-white/5 pb-20 pt-16 sm:pb-28 sm:pt-24">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300">
+          <span class="pulse-dot h-2 w-2 rounded-full bg-gold-400"></span>
+          <span>Building India's First Legal Tech Ecosystem</span>
+        </div>
+
+        <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.08]">
+          Practice Law.<br />
+          <span class="gold-gradient-text font-serif italic font-bold">Not Chaos.</span>
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Case management, legal research, court updates, drafting, documents, and everything else — finally in one place.
+        </p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#waitlist" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-semibold text-obsidian-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-300 sm:w-auto">
+            <span>Become a Founding Member</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <a href="#preview" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 sm:w-auto">
+            <span>Know more</span>
+            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+          </a>
+        </div>
+
+        <!-- Live Founding Spots Pill -->
+        <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian-900/90 px-4 py-1.5 text-xs text-slate-300">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5 text-gold-400"></i>
+          <span id="hero-spots-text" class="font-medium text-slate-200">142 of 500 founding spots remaining</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Preview Section -->
+    <section id="preview" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Product Preview</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Your practice, finally in control.
+          </h2>
+          <p class="mt-4 text-base text-slate-300 sm:text-lg">
+            Cases, clients, appointments, documents and AI legal research — all in one intelligent dashboard. Built for how Indian lawyers actually work.
+          </p>
+        </div>
+
+        <!-- Feature Tabs -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Dashboard Preview Modules">
+          <button type="button" data-preview-tab="activity" class="preview-tab active-tab inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-xs font-semibold text-gold-300 transition sm:text-sm">
+            <i data-lucide="activity" class="h-4 w-4"></i>
+            <span>Real-time case activity</span>
+          </button>
+          <button type="button" data-preview-tab="appointments" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+            <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+            <span>Weekly appointment tracker</span>
+          </button>
+          <button type="button" data-preview-tab="ai" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+            <i data-lucide="bot" class="h-4 w-4"></i>
+            <span>Lawyerx AI legal assistant</span>
+          </button>
+          <button type="button" data-preview-tab="analytics" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+            <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+            <span>Win rate &amp; case analytics</span>
+          </button>
+        </div>
+
+        <!-- Interactive Browser Frame Dashboard Mockup -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-obsidian-900 shadow-2xl shadow-black/60">
+          <!-- Browser Chrome -->
+          <div class="flex items-center justify-between border-b border-white/10 bg-obsidian-950/90 px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+              <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+              <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <div class="flex items-center gap-2 rounded-md border border-white/10 bg-obsidian-900 px-3 py-1 text-xs text-slate-400">
+              <i data-lucide="lock" class="h-3 w-3 text-emerald-400"></i>
+              <span>lawyerx.in/dashboard</span>
+            </div>
+            <span class="hidden rounded bg-gold-400/15 px-2 py-0.5 text-[11px] font-medium text-gold-300 sm:inline">Interactive Demo</span>
+          </div>
+
+          <!-- Dashboard Body -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Mini Sidebar -->
+            <aside class="hidden border-r border-white/10 bg-obsidian-950/50 p-4 lg:col-span-3 lg:block">
+              <div class="mb-5 flex items-center gap-2.5 px-2">
+                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400 text-xs font-bold text-obsidian-950">Lx</div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Chambers Workspace</p>
+                  <p class="text-[11px] text-slate-400">Interactive Preview</p>
+                </div>
+              </div>
+              <div class="space-y-1 text-xs font-medium">
+                <button type="button" data-preview-tab="activity" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300">
+                  <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+                  <span>Case Activity</span>
+                </button>
+                <button type="button" data-preview-tab="appointments" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                  <i data-lucide="calendar" class="h-4 w-4"></i>
+                  <span>Court Dates &amp; Diary</span>
+                </button>
+                <button type="button" data-preview-tab="ai" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                  <i data-lucide="sparkles" class="h-4 w-4"></i>
+                  <span>Lawyerx AI Research</span>
+                </button>
+                <button type="button" data-preview-tab="analytics" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                  <i data-lucide="pie-chart" class="h-4 w-4"></i>
+                  <span>Practice Analytics</span>
+                </button>
+              </div>
+              <div class="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">eCourts Sync Status</p>
+                <div class="mt-2 flex items-center gap-2 text-xs text-emerald-400">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span>Cause-list watcher active</span>
+                </div>
+                <p class="mt-1 text-[11px] text-slate-400">Demo workspace data shown for preview.</p>
+              </div>
+            </aside>
+
+            <!-- Active Module Canvas -->
+            <div class="p-5 sm:p-6 lg:col-span-9 min-h-[420px]">
+
+              <!-- PANEL 1: Real-time Case Activity -->
+              <div id="panel-activity" class="preview-panel space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-semibold text-white">Active Litigation Board</h3>
+                    <p class="text-xs text-slate-400">Sample chamber docket — click status filters to inspect matters</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" id="case-filter-group">
+                    <button type="button" data-case-filter="all" class="case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950">All (4)</button>
+                    <button type="button" data-case-filter="Urgent" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Urgent</button>
+                    <button type="button" data-case-filter="Listed" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Listed</button>
+                    <button type="button" data-case-filter="Drafting" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Drafting</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <p class="text-[11px] text-slate-400">Active Matters</p>
+                    <p class="mt-1 text-xl font-bold text-white">38</p>
+                    <p class="mt-0.5 text-[11px] text-emerald-400">+4 this month</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <p class="text-[11px] text-slate-400">Hearings This Week</p>
+                    <p class="mt-1 text-xl font-bold text-gold-300">9</p>
+                    <p class="mt-0.5 text-[11px] text-slate-400">3 High Court</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <p class="text-[11px] text-slate-400">Pending Drafts</p>
+                    <p class="mt-1 text-xl font-bold text-white">5</p>
+                    <p class="mt-0.5 text-[11px] text-amber-300">2 due tomorrow</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                    <p class="text-[11px] text-slate-400">Client Updates Sent</p>
+                    <p class="mt-1 text-xl font-bold text-white">100%</p>
+                    <p class="mt-0.5 text-[11px] text-emerald-400">Auto-logged</p>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-white/10">
+                  <table class="w-full text-left text-xs">
+                    <thead class="border-b border-white/10 bg-white/[0.04] text-slate-400">
+                      <tr>
+                        <th class="px-4 py-2.5 font-semibold">Case / CNR Ref</th>
+                        <th class="px-4 py-2.5 font-semibold">Court &amp; Bench</th>
+                        <th class="px-4 py-2.5 font-semibold">Next Stage</th>
+                        <th class="px-4 py-2.5 font-semibold">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="case-table-body" class="divide-y divide-white/5 text-slate-200"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- PANEL 2: Weekly Appointment Tracker -->
+              <div id="panel-appointments" class="preview-panel hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-semibold text-white">Weekly Court &amp; Client Diary</h3>
+                    <p class="text-xs text-slate-400">Select a day to review hearings, filings, and client consultations</p>
+                  </div>
+                  <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">Auto-reminders enabled</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 sm:grid-cols-6" id="day-selector"></div>
+
+                <div id="appointment-list" class="space-y-3"></div>
+              </div>
+
+              <!-- PANEL 3: Lawyerx AI Legal Assistant -->
+              <div id="panel-ai" class="preview-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-semibold text-white">Lawyerx AI Legal Research</h3>
+                    <p class="text-xs text-slate-400">Try a sample Indian legal research query or ask your own below</p>
+                  </div>
+                  <span class="rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-1 text-[11px] font-semibold text-gold-300">Demo Mode</span>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-ai-prompt="Section 138 NI Act cheque bounce statutory notice timeline" class="ai-sample-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200 transition hover:border-gold-400/40 hover:text-gold-300">
+                    Sec 138 NI Act notice timeline
+                  </button>
+                  <button type="button" data-ai-prompt="Key grounds for anticipatory bail under BNSS / CrPC" class="ai-sample-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200 transition hover:border-gold-400/40 hover:text-gold-300">
+                    Anticipatory bail checklist
+                  </button>
+                  <button type="button" data-ai-prompt="Draft a short adjournment application memo" class="ai-sample-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200 transition hover:border-gold-400/40 hover:text-gold-300">
+                    Adjournment memo structure
+                  </button>
+                </div>
+
+                <div id="ai-chat-log" class="h-52 space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-obsidian-950/80 p-4 text-xs leading-relaxed">
+                  <div class="rounded-lg border border-gold-400/20 bg-gold-400/5 p-3 text-slate-200">
+                    <p class="font-semibold text-gold-300">Lawyerx AI</p>
+                    <p class="mt-1">Ask a procedural question, draft a brief outline, or click any quick prompt above to preview how research notes are structured in your workspace.</p>
+                  </div>
+                </div>
+
+                <form id="ai-demo-form" class="flex gap-2">
+                  <input id="ai-demo-input" type="text" placeholder="Ask about Indian statutory timelines, drafting checklists, or court procedures..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                  <button type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gold-400 px-4 py-2.5 text-xs font-semibold text-obsidian-950 transition hover:bg-gold-300">
+                    <span>Ask AI</span>
+                    <i data-lucide="send" class="h-3.5 w-3.5"></i>
+                  </button>
+                </form>
+              </div>
+
+              <!-- PANEL 4: Win Rate & Case Analytics -->
+              <div id="panel-analytics" class="preview-panel hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-semibold text-white">Practice &amp; Disposition Analytics</h3>
+                    <p class="text-xs text-slate-400">Sample portfolio metrics across litigation stages</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-xs text-slate-400">Favourable Dispositions: </span>
+                    <span class="text-sm font-bold text-emerald-400">74%</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  <div class="rounded-xl border border-white/10 bg-obsidian-950/60 p-4">
+                    <p class="mb-3 text-xs font-semibold text-slate-300">Monthly Active Matters &amp; Hearings</p>
+                    <div class="relative h-56">
+                      <canvas id="mattersChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-obsidian-950/60 p-4">
+                    <p class="mb-3 text-xs font-semibold text-slate-300">Case Outcomes Breakdown</p>
+                    <div class="relative h-56">
+                      <canvas id="outcomesChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Preview Manifesto Strip -->
+        <div class="mx-auto mt-12 max-w-3xl text-center">
+          <p class="text-base leading-relaxed text-slate-300 sm:text-lg">
+            The first step toward India's Legal Operating System — starting with a powerful litigation dashboard and AI legal research built for everyday practice.
+          </p>
+          <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-xs font-medium text-slate-300">
+            <span class="text-gold-300">Built for Indian courts &amp; chambers</span>
+            <span class="text-slate-600">&bull;</span>
+            <span>Built alongside the legal community — not just for it.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Join Early? Section -->
+    <section id="benefits" class="border-t border-white/5 bg-obsidian-900/50 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Founding Chapter</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Why Join Early?</h2>
+          <p class="mt-4 text-base text-slate-300">
+            The first 500 lawyers get benefits that will never be offered again.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+              <i data-lucide="award" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Founding Member Badge</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              A permanent mark of honour — your name in the founding story of India's legal future.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+              <i data-lucide="zap" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Priority Access</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Be among the first to experience the platform before we open to the public.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+              <i data-lucide="compass" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Shape the Roadmap</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Direct influence on what we build. Your practice shapes the product.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35 sm:col-span-1 lg:col-span-1">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+              <i data-lucide="gift" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Free Premium — Forever</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              All premium features during beta, on us. No credit card. No catch.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35 sm:col-span-2 lg:col-span-2">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+              <i data-lucide="users" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Private Community</h3>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+              Join an exclusive network of India's forward-thinking legal professionals — share workflows, test early features, and connect directly with the builders.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Pull-Quote -->
+    <section class="border-y border-white/5 py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <i data-lucide="quote" class="mx-auto mb-5 h-8 w-8 text-gold-400/60"></i>
+        <blockquote class="font-serif text-2xl italic leading-snug text-white sm:text-4xl">
+          "Every minute spent managing your practice is a minute not spent practicing law."
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Become a Founding User / Waitlist Form -->
+    <section id="waitlist" class="relative py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Limited Founding Cohort</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Become a<br />
+            <span class="gold-gradient-text">Founding User</span>
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            We're inviting only our first 500 lawyers. Early members will shape Lawyerx before public launch and receive exclusive founding benefits.
+          </p>
+
+          <!-- Spots Progress Card -->
+          <div class="mt-7 rounded-2xl border border-white/10 bg-obsidian-900/90 p-5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-300">Founding Cohort Progress</span>
+              <span id="waitlist-spots-count" class="text-gold-300">358 / 500 claimed</span>
+            </div>
+            <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div id="waitlist-spots-bar" class="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-300 transition-all duration-500" style="width: 71.6%;"></div>
+            </div>
+            <p id="waitlist-spots-left-label" class="mt-2.5 text-xs text-slate-400">142 founding member seats still open.</p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-slate-300">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5 text-emerald-400"></i>
+              No spam, ever
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5">
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-emerald-400"></i>
+              Data protected
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5">
+              <i data-lucide="credit-card" class="h-3.5 w-3.5 text-gold-400"></i>
+              No credit card
+            </span>
+          </div>
+
+          <p class="mt-5 rounded-xl border border-amber-400/15 bg-amber-400/5 p-3.5 text-xs leading-relaxed text-slate-400">
+            <strong class="text-amber-300">Privacy note:</strong> Early access registration collects basic contact and practice profile details only. Please do not share confidential client names or sensitive case records in this form.
+          </p>
+        </div>
+
+        <!-- Right Form Card -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+          <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Lawyerx</p>
+              <h3 class="mt-1 text-xl font-bold text-white">Request Early Access</h3>
+            </div>
+            <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">Beta Free</span>
+          </div>
+
+          <form id="waitlist-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="wl-name" class="mb-1.5 block text-xs font-semibold text-slate-300">Full Name <span class="text-rose-400">*</span></label>
+                <input id="wl-name" name="fullName" type="text" required placeholder="Adv. Rohan Sharma" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="wl-email" class="mb-1.5 block text-xs font-semibold text-slate-300">Email Address <span class="text-rose-400">*</span></label>
+                <input id="wl-email" name="email" type="email" required placeholder="rohan@chambers.in" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label for="wl-state" class="mb-1.5 block text-xs font-semibold text-slate-300">State <span class="text-rose-400">*</span></label>
+                <select id="wl-state" name="state" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                  <option value="">Select State</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="wl-city" class="mb-1.5 block text-xs font-semibold text-slate-300">City <span class="text-rose-400">*</span></label>
+                <select id="wl-city" name="city" required disabled class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-slate-400 focus:border-gold-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60">
+                  <option value="">Select City</option>
+                </select>
+              </div>
+              <div>
+                <label for="wl-pincode" class="mb-1.5 block text-xs font-semibold text-slate-300">Pincode <span class="text-slate-500">(optional)</span></label>
+                <input id="wl-pincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="208001" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="wl-practice" class="mb-1.5 block text-xs font-semibold text-slate-300">Practice Area <span class="text-rose-400">*</span></label>
+                <select id="wl-practice" name="practiceArea" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                  <option value="">Select Practice Area</option>
+                  <option value="Criminal Law">Criminal Law</option>
+                  <option value="Civil Litigation">Civil Litigation</option>
+                  <option value="Corporate &amp; Commercial">Corporate &amp; Commercial</option>
+                  <option value="Family Law">Family Law</option>
+                  <option value="Taxation">Taxation</option>
+                  <option value="Arbitration &amp; ADR">Arbitration &amp; ADR</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="wl-cases" class="mb-1.5 block text-xs font-semibold text-slate-300">Active Cases <span class="text-rose-400">*</span></label>
+                <select id="wl-cases" name="activeCases" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                  <option value="">Select Volume</option>
+                  <option value="1 - 10 cases">1 - 10 cases</option>
+                  <option value="11 - 50 cases">11 - 50 cases</option>
+                  <option value="50 - 100 cases">50 - 100 cases</option>
+                  <option value="100+ cases">100+ cases</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="wl-challenge" class="mb-1.5 block text-xs font-semibold text-slate-300">What is your biggest practice management challenge? <span class="text-slate-500">(optional)</span></label>
+              <textarea id="wl-challenge" name="challenge" rows="3" placeholder="e.g., Tracking daily cause-lists across courts, organizing client follow-ups, or faster case-law research..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>
+            </div>
+
+            <div id="wl-error" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"></div>
+
+            <button id="wl-submit-btn" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-bold text-obsidian-950 shadow-lg shadow-gold-500/20 transition hover:bg-gold-300">
+              <span>Become a Founding User</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="border-t border-white/5 bg-obsidian-900/40 py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Questions &amp; Answers</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Frequently Asked Questions</h2>
+          <p class="mt-3 text-sm text-slate-400 sm:text-base">Everything you need to know about Lawyerx.</p>
+        </div>
+
+        <div class="mt-10 space-y-3" id="faq-list">
+          <div class="faq-item glass-card rounded-2xl" data-open="true">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+              <span class="text-sm font-semibold text-white sm:text-base">What is Lawyerx?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm leading-relaxed text-slate-300">
+                Lawyerx is an AI-powered litigation workspace and CRM built for Indian lawyers. It brings case management, AI legal research, court date tracking, document drafting, and client management together in one platform designed around how Indian chambers actually operate.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+              <span class="text-sm font-semibold text-white sm:text-base">Is Lawyerx free for lawyers?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm leading-relaxed text-slate-300">
+                Yes. The first 500 founding members receive full premium access for free during the beta period, with no credit card required. Once all 500 founding spots are claimed, this cohort closes.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+              <span class="text-sm font-semibold text-white sm:text-base">Which lawyers can use Lawyerx?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm leading-relaxed text-slate-300">
+                Lawyerx is designed for practicing advocates and legal teams across India — from solo practitioners to multi-partner firms — covering civil litigation, criminal law, corporate &amp; commercial, family law, taxation, arbitration, and more.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl" data-open="false">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+              <span class="text-sm font-semibold text-white sm:text-base">What makes Lawyerx different from other legal software?</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm leading-relaxed text-slate-300">
+                Lawyerx is tailored specifically for Indian courts and legal workflows. Instead of juggling spreadsheets, chat apps, and disconnected research tabs, you get a single dashboard for cause-list tracking, client CRM, drafting assistance, and Indian legal research.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian-950 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm">Lx</div>
+            <span class="text-lg font-bold text-white">Lawyerx</span>
+          </div>
+          <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
+            India's AI-powered litigation workspace &amp; CRM for lawyers. Practice Law. Not Chaos.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Company</p>
+          <ul class="mt-3 space-y-2.5 text-sm text-slate-400">
+            <li><button type="button" data-modal-open="about" class="transition hover:text-white">About Us</button></li>
+            <li><button type="button" data-modal-open="contact" class="transition hover:text-white">Contact</button></li>
+            <li><a href="#waitlist" class="transition hover:text-white">Join Waitlist</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Legal</p>
+          <ul class="mt-3 space-y-2.5 text-sm text-slate-400">
+            <li><button type="button" data-modal-open="privacy" class="transition hover:text-white">Privacy Policy</button></li>
+            <li><button type="button" data-modal-open="terms" class="transition hover:text-white">Terms of Service</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Connect</p>
+          <ul class="mt-3 space-y-2.5 text-sm text-slate-400">
+            <li>
+              <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1.5 transition hover:text-gold-300">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+                <span>hello@lawyerx.in</span>
+              </button>
+            </li>
+            <li><button type="button" data-social-toast="LinkedIn" class="transition hover:text-white">LinkedIn</button></li>
+            <li><button type="button" data-social-toast="X (Twitter)" class="transition hover:text-white">X (Twitter)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <p>&copy; 2026 Lawyerx. All rights reserved. Built for Indian lawyers.</p>
+        <p>Lawyerx is a practice-management &amp; legal research software platform, not a law firm or legal advice service.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Waitlist Verification & Success Overlay Modal -->
+  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-2xl p-8 text-center shadow-2xl">
+      <div id="verify-stage-loading">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+          <i data-lucide="loader-2" class="h-6 w-6 animate-spin"></i>
+        </div>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-gold-400">Lawyerx</p>
+        <h3 class="mt-1 text-xl font-bold text-white">Verifying your details…</h3>
+        <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div id="verify-progress-bar" class="h-full rounded-full bg-gold-400 transition-all duration-150" style="width: 0%;"></div>
+        </div>
+        <p id="verify-percent" class="mt-2 text-xs font-semibold text-gold-300">0%</p>
+        <p class="mt-3 text-xs text-slate-400">You're joining India's most forward-thinking legal community.</p>
+      </div>
+
+      <div id="verify-stage-done" class="hidden">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-400/40">
+          <i data-lucide="check" class="h-7 w-7"></i>
+        </div>
+        <h3 class="mt-5 text-2xl font-bold text-white">You're in!</h3>
+        <p class="mt-1 text-sm text-gold-300">Welcome to the founding chapter.</p>
+        <div id="verify-summary" class="mt-5 rounded-xl border border-white/10 bg-obsidian-950/80 p-4 text-left text-xs leading-relaxed text-slate-300"></div>
+        <button id="verify-close-btn" type="button" class="mt-6 w-full rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-obsidian-950 transition hover:bg-gold-300">
+          Back to Lawyerx
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Secondary Page Modal (About, Contact, Privacy, Terms) -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <button id="info-modal-close" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-white/10 p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      <p id="info-modal-eyebrow" class="text-xs font-semibold uppercase tracking-widest text-gold-400"></p>
+      <h3 id="info-modal-title" class="mt-1 text-2xl font-bold text-white"></h3>
+      <div id="info-modal-body" class="mt-4 space-y-4 text-sm leading-relaxed text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- Floating Support Chat Widget -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- Greeting Bubble -->
+    <div id="chat-greeting" class="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-slate-200 shadow-xl">
+      <span>Need help? Ask me anything about Lawyerx!</span>
+      <button id="chat-greeting-dismiss" type="button" aria-label="Dismiss greeting" class="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-white">&times;</button>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chat-panel" class="hidden w-[330px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-white/15 bg-obsidian-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 bg-obsidian-950 px-4 py-3.5">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400 text-xs font-bold text-obsidian-950">Lx</div>
+          <div>
+            <p class="text-xs font-bold text-white">Lawyerx Support</p>
+            <p class="text-[11px] text-emerald-400">Always here to help</p>
+          </div>
+        </div>
+        <button id="chat-close-btn" type="button" aria-label="Close support chat" class="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div id="support-messages" class="h-64 space-y-3 overflow-y-auto p-4 text-xs leading-relaxed">
+        <div class="rounded-xl rounded-tl-none border border-white/10 bg-white/[0.04] p-3 text-slate-200">
+          Hi there! Welcome to <strong>Lawyerx</strong>. Ask a question below or pick a quick topic to learn about our Founding 500 early access.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 border-t border-white/5 bg-obsidian-950/60 px-3 py-2">
+        <button type="button" data-support-q="Is beta free?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Is beta free?</button>
+        <button type="button" data-support-q="What features are included?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Features</button>
+        <button type="button" data-support-q="How is my data protected?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Privacy</button>
+      </div>
+
+      <form id="support-form" class="flex items-center gap-2 border-t border-white/10 bg-obsidian-950 p-3">
+        <input id="support-input" type="text" placeholder="Type your question..." class="w-full rounded-lg border border-white/10 bg-obsidian-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+        <button type="submit" aria-label="Send message" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-400 text-obsidian-950 transition hover:bg-gold-300">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+        </button>
+      </form>
+      <div class="bg-obsidian-950 pb-2 text-center text-[10px] text-slate-500">Powered by Lawyerx</div>
+    </div>
+
+    <!-- Launcher Button -->
+    <button id="chat-toggle-btn" type="button" aria-label="Open Lawyerx Support" class="relative flex h-13 w-13 items-center justify-center rounded-full bg-gold-400 p-3.5 text-obsidian-950 shadow-xl shadow-gold-500/25 transition hover:scale-105 hover:bg-gold-300">
+      <i data-lucide="message-circle" class="h-6 w-6"></i>
+      <span id="chat-badge" class="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white ring-2 ring-obsidian-950">1</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-gold-400/30 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-gold-300 opacity-0 shadow-2xl transition-all duration-300"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage wrapper
+      function readStore(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeStore(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('opacity-100', 'translate-y-0');
+          el.classList.add('opacity-0', 'translate-y-4');
+        }, 2800);
+      }
+
+      // State & Spots Counter
+      const TOTAL_SPOTS = 500;
+      let claimedSpots = readStore('lawyerx_claimed_spots', 358);
+      if (typeof claimedSpots !== 'number' || claimedSpots < 358 || claimedSpots > TOTAL_SPOTS) {
+        claimedSpots = 358;
+      }
+
+      function renderSpots() {
+        const remaining = Math.max(0, TOTAL_SPOTS - claimedSpots);
+        const pct = Math.min(100, (claimedSpots / TOTAL_SPOTS) * 100).toFixed(1);
+        const heroEl = document.getElementById('hero-spots-text');
+        const countEl = document.getElementById('waitlist-spots-count');
+        const barEl = document.getElementById('waitlist-spots-bar');
+        const leftEl = document.getElementById('waitlist-spots-left-label');
+        if (heroEl) heroEl.textContent = remaining + ' of ' + TOTAL_SPOTS + ' founding spots remaining';
+        if (countEl) countEl.textContent = claimedSpots + ' / ' + TOTAL_SPOTS + ' claimed';
+        if (barEl) barEl.style.width = pct + '%';
+        if (leftEl) leftEl.textContent = remaining + ' founding member seats still open.';
+      }
+      renderSpots();
+
+      // Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Dashboard Preview Data
+      const SAMPLE_CASES = [
+        { title: 'Mehta Infra vs. State Transport Corp.', cnr: 'DLHC01-004821-2026', court: 'Delhi High Court • Bench IV', stage: 'Final Arguments (Tomorrow)', status: 'Urgent' },
+        { title: 'Verma Textiles Pvt. Ltd. — Sec. 138 NI Act', cnr: 'UPKN04-011294-2026', court: 'Kanpur District Court', stage: 'Cross-Examination', status: 'Listed' },
+        { title: 'Arora Family Partition Suit', cnr: 'UPAD02-008710-2025', court: 'Allahabad High Court', stage: 'Written Statement Review', status: 'Drafting' },
+        { title: 'Apex Logistics Arbitration Sec. 9', cnr: 'MHBM01-019442-2026', court: 'Bombay High Court • Commercial', stage: 'Interim Relief Hearing', status: 'Listed' }
+      ];
+
+      function renderCases(filter) {
+        const tbody = document.getElementById('case-table-body');
+        if (!tbody) return;
+        const rows = filter === 'all' ? SAMPLE_CASES : SAMPLE_CASES.filter(function (c) { return c.status === filter; });
+        tbody.innerHTML = rows.map(function (c) {
+          const badgeClass = c.status === 'Urgent'
+            ? 'border-rose-400/30 bg-rose-400/10 text-rose-300'
+            : c.status === 'Listed'
+              ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
+              : 'border-amber-400/30 bg-amber-400/10 text-amber-300';
+          return '<tr class="hover:bg-white/[0.02]">' +
+            '<td class="px-4 py-3"><p class="font-semibold text-white">' + c.title + '</p><p class="text-[11px] text-slate-400">' + c.cnr + '</p></td>' +
+            '<td class="px-4 py-3 text-slate-300">' + c.court + '</td>' +
+            '<td class="px-4 py-3 text-slate-300">' + c.stage + '</td>' +
+            '<td class="px-4 py-3"><span class="inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ' + badgeClass + '">' + c.status + '</span></td>' +
+          '</tr>';
+        }).join('');
+      }
+      renderCases('all');
+
+      document.querySelectorAll('.case-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-case-filter');
+          document.querySelectorAll('.case-filter-btn').forEach(function (b) {
+            b.className = 'case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10';
+          });
+          btn.className = 'case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950';
+          renderCases(filter);
+        });
+      });
+
+      // Appointments Schedule Data
+      const WEEKLY_SCHEDULE = {
+        Mon: [
+          { time: '10:30 AM', title: 'Delhi High Court — Item #14 (Mehta Infra)', type: 'Court Hearing', tag: 'High Priority' },
+          { time: '03:00 PM', title: 'Client Briefing: Commercial Lease Review', type: 'Client Call', tag: 'Video' }
+        ],
+        Tue: [
+          { time: '11:00 AM', title: 'Kanpur District Court — Evidence Filing', type: 'Court Hearing', tag: 'In-Person' },
+          { time: '04:30 PM', title: 'Junior Associate Draft Review (Sec. 138)', type: 'Chamber Sync', tag: 'Internal' }
+        ],
+        Wed: [
+          { time: '10:45 AM', title: 'Allahabad High Court — Writ Mentioning', type: 'Court Hearing', tag: 'High Priority' },
+          { time: '05:00 PM', title: 'New Client Consultation (Arbitration)', type: 'Consultation', tag: 'Confirmed' }
+        ],
+        Thu: [
+          { time: '11:30 AM', title: 'NCLT Bench — Reply Affidavit Submission', type: 'Filing', tag: 'Deadline' },
+          { time: '02:30 PM', title: 'Taxation Advisory Follow-up', type: 'Client Call', tag: 'Phone' }
+        ],
+        Fri: [
+          { time: '10:30 AM', title: 'Commercial Court — Interim Injunction', type: 'Court Hearing', tag: 'High Priority' },
+          { time: '04:00 PM', title: 'Weekly Cause-List & Billing Audit', type: 'Chamber Sync', tag: 'Internal' }
+        ],
+        Sat: [
+          { time: '11:00 AM', title: 'Chamber Strategy & Research Prep', type: 'Prep', tag: 'Chamber' }
+        ]
+      };
+
+      const dayKeys = Object.keys(WEEKLY_SCHEDULE);
+      let activeDay = 'Mon';
+
+      function renderAppointments() {
+        const selector = document.getElementById('day-selector');
+        const list = document.getElementById('appointment-list');
+        if (!selector || !list) return;
+
+        selector.innerHTML = dayKeys.map(function (day) {
+          const isActive = day === activeDay;
+          const cls = isActive
+            ? 'border-gold-400 bg-gold-400/15 text-gold-300 font-bold'
+            : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white';
+          return '<button type="button" data-day="' + day + '" class="day-btn rounded-xl border px-3 py-2 text-xs transition ' + cls + '">' +
+            '<span>' + day + '</span><span class="ml-1.5 text-[10px] opacity-75">(' + WEEKLY_SCHEDULE[day].length + ')</span></button>';
+        }).join('');
+
+        selector.querySelectorAll('.day-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeDay = btn.getAttribute('data-day');
+            renderAppointments();
+          });
+        });
+
+        list.innerHTML = WEEKLY_SCHEDULE[activeDay].map(function (item) {
+          return '<div class="flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-obsidian-950/70 p-4 sm:flex-row sm:items-center">' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="rounded-lg border border-gold-400/25 bg-gold-400/10 px-2.5 py-1 text-xs font-semibold text-gold-300 whitespace-nowrap">' + item.time + '</span>' +
+              '<div><p class="text-sm font-semibold text-white">' + item.title + '</p><p class="text-xs text-slate-400">' + item.type + '</p></div>' +
+            '</div>' +
+            '<span class="self-start rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300 sm:self-center">' + item.tag + '</span>' +
+          '</div>';
+        }).join('');
+      }
+      renderAppointments();
+
+      // AI Demo Assistant Logic
+      const AI_RESPONSES = {
+        '138': 'For a Section 138 NI Act cheque dishonour matter: (1) Present the cheque within its 3-month validity, (2) Issue a written statutory demand notice within 30 days of receiving the bank return memo, (3) Allow 15 days from receipt of notice for payment, and (4) File the complaint within 1 month after the 15-day window expires. Always verify exact dates against the bank memo and postal tracking.',
+        'bail': 'Anticipatory bail briefing checklist (Sec. 482 BNSS / Sec. 438 CrPC): (1) Specific apprehension of arrest with FIR / complaint details, (2) Role of applicant and absence of custodial interrogation necessity, (3) Roots in society and undertaking to cooperate with investigation, and (4) Supporting annexures & prior court orders if any.',
+        'adjournment': 'Standard Adjournment Application outline: (1) Court name, Case No., and Parties, (2) Short ground for seeking accommodation (e.g., counsel engaged in another court or awaiting certified documents), (3) Undertaking to proceed on the next date without delay, and (4) Prayer for a short date with verification & counsel signature.'
+      };
+
+      function appendAiMessage(sender, text, isUser) {
+        const log = document.getElementById('ai-chat-log');
+        if (!log) return;
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'ml-auto max-w-[85%] rounded-lg bg-white/10 p-3 text-slate-100'
+          : 'rounded-lg border border-gold-400/20 bg-gold-400/5 p-3 text-slate-200';
+        const title = document.createElement('p');
+        title.className = isUser ? 'font-semibold text-slate-300' : 'font-semibold text-gold-300';
+        title.textContent = sender;
+        const body = document.createElement('p');
+        body.className = 'mt-1';
+        body.textContent = text;
+        div.appendChild(title);
+        div.appendChild(body);
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function handleAiPrompt(promptText) {
+        const clean = promptText.trim();
+        if (!clean) return;
+        appendAiMessage('You', clean, true);
+        const lower = clean.toLowerCase();
+        let reply = 'In the full Lawyerx workspace, this query searches indexed Indian statutes and case-law summaries, then links citations directly into your active case folder. Join the Founding 500 beta to test it on your own practice workflow.';
+        if (lower.indexOf('138') !== -1 || lower.indexOf('cheque') !== -1) {
+          reply = AI_RESPONSES['138'];
+        } else if (lower.indexOf('bail') !== -1) {
+          reply = AI_RESPONSES['bail'];
+        } else if (lower.indexOf('adjourn') !== -1 || lower.indexOf('draft') !== -1) {
+          reply = AI_RESPONSES['adjournment'];
+        }
+        setTimeout(function () {
+          appendAiMessage('Lawyerx AI', reply, false);
+        }, 250);
+      }
+
+      document.querySelectorAll('.ai-sample-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          handleAiPrompt(btn.getAttribute('data-ai-prompt') || btn.textContent);
+        });
+      });
+
+      const aiForm = document.getElementById('ai-demo-form');
+      if (aiForm) {
+        aiForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('ai-demo-input');
+          if (!input || !input.value.trim()) return;
+          handleAiPrompt(input.value);
+          input.value = '';
+        });
+      }
+
+      // Analytics Charts (Lazy Init on Tab Open)
+      let chartsInitialized = false;
+      function initAnalyticsCharts() {
+        if (chartsInitialized || typeof window.Chart === 'undefined') return;
+        const mattersCanvas = document.getElementById('mattersChart');
+        const outcomesCanvas = document.getElementById('outcomesChart');
+        if (!mattersCanvas || !outcomesCanvas) return;
+
+        new window.Chart(mattersCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+            datasets: [
+              {
+                label: 'Active Matters',
+                data: [24, 27, 30, 32, 34, 38],
+                backgroundColor: 'rgba(245, 196, 81, 0.8)',
+                borderRadius: 6
+              },
+              {
+                label: 'Hearings Attended',
+                data: [14, 18, 16, 21, 19, 23],
+                backgroundColor: 'rgba(56, 189, 248, 0.65)',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#CBD5E1', font: { size: 11 } } }
+            },
+            scales: {
+              x: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+              y: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true }
+            }
+          }
+        });
+
+        new window.Chart(outcomesCanvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Favourable Orders', 'Settled / Mediated', 'Pending Trial'],
+            datasets: [{
+              data: [52, 22, 26],
+              backgroundColor: ['#34D399', '#F5C451', '#64748B'],
+              borderColor: '#0B0F19',
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { position: 'bottom', labels: { color: '#CBD5E1', padding: 14, font: { size: 11 } } }
+            }
+          }
+        });
+        chartsInitialized = true;
+      }
+
+      // Preview Tab Switching (syncs top pills + sidebar)
+      function switchPreviewTab(tabId) {
+        document.querySelectorAll('.preview-panel').forEach(function (panel) {
+          panel.classList.add('hidden');
+        });
+        const target = document.getElementById('panel-' + tabId);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.preview-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-preview-tab') === tabId;
+          btn.className = active
+            ? 'preview-tab active-tab inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-xs font-semibold text-gold-300 transition sm:text-sm'
+            : 'preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm';
+        });
+
+        document.querySelectorAll('.sidebar-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-preview-tab') === tabId;
+          btn.className = active
+            ? 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300'
+            : 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white';
+        });
+
+        if (tabId === 'analytics') {
+          setTimeout(initAnalyticsCharts, 40);
+        }
+      }
+
+      document.querySelectorAll('[data-preview-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchPreviewTab(btn.getAttribute('data-preview-tab'));
+        });
+      });
+
+      // State -> City Dynamic Dropdown
+      const STATE_CITIES = {
+        'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Amaravati', 'Other'],
+        'Assam': ['Guwahati', 'Silchar', 'Dibrugarh', 'Jorhat', 'Other'],
+        'Bihar': ['Patna', 'Gaya', 'Muzaffarpur', 'Bhagalpur', 'Other'],
+        'Chhattisgarh': ['Raipur', 'Bilaspur', 'Durg', 'Bhilai', 'Other'],
+        'Delhi': ['New Delhi', 'Central Delhi', 'South Delhi', 'North Delhi', 'Dwarka', 'Other'],
+        'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Gandhinagar', 'Other'],
+        'Haryana': ['Gurugram', 'Faridabad', 'Chandigarh', 'Panipat', 'Rohtak', 'Other'],
+        'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Other'],
+        'Karnataka': ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi-Dharwad', 'Other'],
+        'Kerala': ['Kochi', 'Thiruvananthapuram', 'Kozhikode', 'Thrissur', 'Other'],
+        'Madhya Pradesh': ['Bhopal', 'Indore', 'Jabalpur', 'Gwalior', 'Other'],
+        'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Thane', 'Aurangabad', 'Other'],
+        'Odisha': ['Bhubaneswar', 'Cuttack', 'Rourkela', 'Puri', 'Other'],
+        'Punjab': ['Chandigarh', 'Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala', 'Other'],
+        'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Ajmer', 'Other'],
+        'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli', 'Other'],
+        'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Karimnagar', 'Other'],
+        'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Prayagraj', 'Varanasi', 'Noida', 'Ghaziabad', 'Agra', 'Other'],
+        'West Bengal': ['Kolkata', 'Howrah', 'Siliguri', 'Durgapur', 'Other'],
+        'Other': ['Other City']
+      };
+
+      const stateSelect = document.getElementById('wl-state');
+      const citySelect = document.getElementById('wl-city');
+      if (stateSelect && citySelect) {
+        stateSelect.addEventListener('change', function () {
+          const cities = STATE_CITIES[stateSelect.value] || [];
+          citySelect.innerHTML = '<option value="">Select City</option>';
+          if (cities.length > 0) {
+            cities.forEach(function (city) {
+              const opt = document.createElement('option');
+              opt.value = city;
+              opt.textContent = city;
+              citySelect.appendChild(opt);
+            });
+            citySelect.disabled = false;
+            citySelect.classList.remove('text-slate-400');
+            citySelect.classList.add('text-white');
+          } else {
+            citySelect.disabled = true;
+            citySelect.classList.add('text-slate-400');
+          }
+        });
+      }
+
+      // Waitlist Form Submission + Verification Modal Animation
+      const waitlistForm = document.getElementById('waitlist-form');
+      const verifyModal = document.getElementById('verify-modal');
+      const verifyLoading = document.getElementById('verify-stage-loading');
+      const verifyDone = document.getElementById('verify-stage-done');
+      const verifyBar = document.getElementById('verify-progress-bar');
+      const verifyPct = document.getElementById('verify-percent');
+      const verifySummary = document.getElementById('verify-summary');
+      let verifyInterval = null;
+
+      if (waitlistForm) {
+        waitlistForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const errEl = document.getElementById('wl-error');
+          const name = document.getElementById('wl-name').value.trim();
+          const email = document.getElementById('wl-email').value.trim();
+          const state = stateSelect.value;
+          const city = citySelect.value;
+          const pincode = document.getElementById('wl-pincode').value.trim();
+          const practice = document.getElementById('wl-practice').value;
+          const cases = document.getElementById('wl-cases').value;
+
+          if (!name || !email || !state || !city || !practice || !cases) {
+            errEl.textContent = 'Please fill in all required fields marked with *.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = 'Please enter a valid email address.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (pincode && !/^\d{6}$/.test(pincode)) {
+            errEl.textContent = 'Pincode must be 6 digits if provided.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+
+          // Show verification overlay
+          verifyLoading.classList.remove('hidden');
+          verifyDone.classList.add('hidden');
+          verifyBar.style.width = '0%';
+          verifyPct.textContent = '0%';
+          verifyModal.classList.remove('hidden');
+          verifyModal.classList.add('flex');
+
+          let pct = 0;
+          clearInterval(verifyInterval);
+          verifyInterval = setInterval(function () {
+            pct = Math.min(100, pct + 16);
+            verifyBar.style.width = pct + '%';
+            verifyPct.textContent = pct + '%';
+            if (pct >= 100) {
+              clearInterval(verifyInterval);
+              if (claimedSpots < TOTAL_SPOTS) {
+                claimedSpots += 1;
+                writeStore('lawyerx_claimed_spots', claimedSpots);
+                renderSpots();
+              }
+              verifySummary.innerHTML =
+                '<p><strong class="text-white">Founding Seat:</strong> #' + claimedSpots + ' of ' + TOTAL_SPOTS + '</p>' +
+                '<p class="mt-1"><strong class="text-white">Member:</strong> ' + name.replace(/</g, '&lt;') + ' (' + email.replace(/</g, '&lt;') + ')</p>' +
+                '<p class="mt-1"><strong class="text-white">Location:</strong> ' + city + ', ' + state + '</p>' +
+                '<p class="mt-1"><strong class="text-white">Practice:</strong> ' + practice + ' (' + cases + ')</p>';
+              verifyLoading.classList.add('hidden');
+              verifyDone.classList.remove('hidden');
+              waitlistForm.reset();
+              citySelect.innerHTML = '<option value="">Select City</option>';
+              citySelect.disabled = true;
+            }
+          }, 140);
+        });
+      }
+
+      const verifyCloseBtn = document.getElementById('verify-close-btn');
+      if (verifyCloseBtn && verifyModal) {
+        verifyCloseBtn.addEventListener('click', function () {
+          verifyModal.classList.add('hidden');
+          verifyModal.classList.remove('flex');
+        });
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach(function (el) {
+            el.setAttribute('data-open', 'false');
+          });
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+
+      // Secondary Info Modals (About, Contact, Privacy, Terms)
+      const MODAL_CONTENT = {
+        about: {
+          eyebrow: 'About Lawyerx',
+          title: 'Building India\'s Legal Operating System',
+          html: '<p>Lawyerx is on a mission to eliminate administrative chaos for Indian advocates. From district courts to High Courts, daily practice involves tracking cause-lists, coordinating clients, managing drafts, and researching precedents across fragmented tools.</p>' +
+            '<p>We are starting with a focused, fast litigation dashboard and AI research assistant built in close collaboration with our first 500 founding members.</p>'
+        },
+        contact: {
+          eyebrow: 'Contact Us',
+          title: 'Get in touch with the Lawyerx team',
+          html: '<p>Whether you\'re an advocate joining the founding cohort or exploring a partnership, send us a quick message below.</p>' +
+            '<form id="modal-contact-form" class="mt-3 space-y-3">' +
+              '<input id="mc-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />' +
+              '<input id="mc-email" type="email" required placeholder="Your Email" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />' +
+              '<textarea id="mc-msg" rows="3" required placeholder="How can we help?" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>' +
+              '<button type="submit" class="w-full rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-gold-300">Send Message</button>' +
+            '</form>'
+        },
+        privacy: {
+          eyebrow: 'Legal & Privacy',
+          title: 'Privacy Policy (Early Access)',
+          html: '<p><strong>1. Information We Collect:</strong> During early access registration, we collect only the details you voluntarily provide (name, email, state, city, practice area, and approximate case volume).</p>' +
+            '<p><strong>2. How We Use It:</strong> Your details are used solely to manage your founding member waitlist seat, invite you to beta onboarding, and prioritize product features. We never sell your contact information.</p>' +
+            '<p><strong>3. Sensitive Data Guidance:</strong> Please do not submit privileged client records or confidential case files via the public waitlist form.</p>'
+        },
+        terms: {
+          eyebrow: 'Legal & Terms',
+          title: 'Terms of Service (Early Access Beta)',
+          html: '<p><strong>1. Early Access Phase:</strong> Lawyerx is currently in early access (beta). Submitting the waitlist application reserves priority onboarding consideration and founding cohort eligibility.</p>' +
+            '<p><strong>2. Not Legal Advice:</strong> Lawyerx provides practice-management software and AI-assisted research tools for legal professionals. All outputs must be independently verified by a qualified advocate.</p>'
+        }
+      };
+
+      const infoModal = document.getElementById('info-modal');
+      const infoEyebrow = document.getElementById('info-modal-eyebrow');
+      const infoTitle = document.getElementById('info-modal-title');
+      const infoBody = document.getElementById('info-modal-body');
+
+      function openInfoModal(key) {
+        const data = MODAL_CONTENT[key];
+        if (!data || !infoModal) return;
+        infoEyebrow.textContent = data.eyebrow;
+        infoTitle.textContent = data.title;
+        infoBody.innerHTML = data.html;
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+
+        const contactForm = document.getElementById('modal-contact-form');
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            infoModal.classList.add('hidden');
+            infoModal.classList.remove('flex');
+            showToast('Message received! Our team will get back to you shortly.');
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openInfoModal(btn.getAttribute('data-modal-open'));
+        });
+      });
+
+      const infoClose = document.getElementById('info-modal-close');
+      if (infoClose && infoModal) {
+        infoClose.addEventListener('click', function () {
+          infoModal.classList.add('hidden');
+          infoModal.classList.remove('flex');
+        });
+        infoModal.addEventListener('click', function (e) {
+          if (e.target === infoModal) {
+            infoModal.classList.add('hidden');
+            infoModal.classList.remove('flex');
+          }
+        });
+      }
+
+      // Copy Email & Social Toasts
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          const email = 'hello@lawyerx.in';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('Copied hello@lawyerx.in to clipboard');
+            }).catch(function () {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text + ' to clipboard');
+        } catch (e) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('[data-social-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Lawyerx ' + btn.getAttribute('data-social-toast') + ' profile launching with public beta!');
+        });
+      });
+
+      // Floating Support Chat Widget
+      const chatToggleBtn = document.getElementById('chat-toggle-btn');
+      const chatPanel = document.getElementById('chat-panel');
+      const chatCloseBtn = document.getElementById('chat-close-btn');
+      const chatGreeting = document.getElementById('chat-greeting');
+      const chatGreetingDismiss = document.getElementById('chat-greeting-dismiss');
+      const chatBadge = document.getElementById('chat-badge');
+      const supportMessages = document.getElementById('support-messages');
+      const supportForm = document.getElementById('support-form');
+      const supportInput = document.getElementById('support-input');
+
+      function toggleChat(forceOpen) {
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : chatPanel.classList.contains('hidden');
+        if (shouldOpen) {
+          chatPanel.classList.remove('hidden');
+          chatGreeting.classList.add('hidden');
+          chatBadge.classList.add('hidden');
+        } else {
+          chatPanel.classList.add('hidden');
+        }
+      }
+
+      if (chatToggleBtn) chatToggleBtn.addEventListener('click', function () { toggleChat(); });
+      if (chatCloseBtn) chatCloseBtn.addEventListener('click', function () { toggleChat(false); });
+      if (chatGreetingDismiss) {
+        chatGreetingDismiss.addEventListener('click', function () {
+          chatGreeting.classList.add('hidden');
+        });
+      }
+
+      function addSupportBubble(text, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-none bg-gold-400 px-3 py-2 font-medium text-obsidian-950'
+          : 'rounded-xl rounded-tl-none border border-white/10 bg-white/[0.04] p-3 text-slate-200';
+        div.textContent = text;
+        supportMessages.appendChild(div);
+        supportMessages.scrollTop = supportMessages.scrollHeight;
+      }
+
+      function replySupport(question) {
+        const q = question.trim();
+        if (!q) return;
+        addSupportBubble(q, true);
+        const lower = q.toLowerCase();
+        let answer = 'Thanks for asking! You can reserve your Founding 500 seat using the Early Access form on this page, or email hello@lawyerx.in for direct questions.';
+        if (lower.indexOf('free') !== -1 || lower.indexOf('price') !== -1 || lower.indexOf('cost') !== -1) {
+          answer = 'Yes! The first 500 founding members get full premium access free during beta — no credit card required.';
+        } else if (lower.indexOf('feature') !== -1 || lower.indexOf('what') !== -1) {
+          answer = 'Lawyerx combines case management, court date tracking, client CRM, document drafting, and AI legal research in one dashboard built for Indian advocates.';
+        } else if (lower.indexOf('privacy') !== -1 || lower.indexOf('data') !== -1 || lower.indexOf('safe') !== -1) {
+          answer = 'We collect only basic profile info for early access, never spam or sell your data, and advise keeping confidential client records out of the public waitlist form.';
+        }
+        setTimeout(function () {
+          addSupportBubble(answer, false);
+        }, 250);
+      }
+
+      document.querySelectorAll('.support-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          replySupport(chip.getAttribute('data-support-q'));
+        });
+      });
+
+      if (supportForm) {
+        supportForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!supportInput.value.trim()) return;
+          replySupport(supportInput.value);
+          supportInput.value = '';
+        });
+      }
+
+      // Initialize Lucide icons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
