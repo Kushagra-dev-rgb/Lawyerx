@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lawyerx — AI Legal Assistant &amp; CRM for Indian Lawyers</title>
+  <meta name="description" content="Lawyerx is India's AI-powered litigation workspace and CRM for advocates. Case management, cause-list tracking, AI legal research, and drafting in one intelligent dashboard." />
+  <meta name="theme-color" content="#06080E" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lawyerx" />
+  <meta property="og:title" content="Lawyerx — Practice Law. Not Chaos." />
+  <meta property="og:description" content="Case management, AI legal research, court updates, and client CRM built for Indian lawyers. Join the Founding 500 early access cohort." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lawyerx — AI Legal Assistant &amp; CRM for Indian Lawyers" />
+  <meta name="twitter:description" content="Case management, AI legal research, court updates, and client CRM built for Indian lawyers." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2306080E'/%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='7.5' fill='none' stroke='%23F5C451' stroke-width='1.5'/%3E%3Cg transform='translate(6,6)' fill='none' stroke='%23F5C451' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M5 7h14'/%3E%3Cpath d='M7 7l-3 7h6l-3-7z'/%3E%3Cpath d='M17 7l-3 7h6l-3-7z'/%3E%3Cpath d='M8 21h8'/%3E%3C/g%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -73,10 +88,109 @@
       70% { box-shadow: 0 0 0 8px rgba(245, 196, 81, 0); }
       100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0); }
     }
+
+    /* Hero entrance animation */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-animate {
+      opacity: 0;
+      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.16s; }
+    .hero-delay-3 { animation-delay: 0.24s; }
+    .hero-delay-4 { animation-delay: 0.32s; }
+
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 60ms; }
+    .reveal-delay-2 { transition-delay: 120ms; }
+    .reveal-delay-3 { transition-delay: 180ms; }
+    .reveal-delay-4 { transition-delay: 240ms; }
+
+    /* Dashboard tab panel transition */
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-enter {
+      animation: panelFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Modal smooth transitions */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-card {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Support chat panel transition */
+    .chat-popover {
+      opacity: 0;
+      transform: scale(0.94) translateY(10px);
+      transform-origin: bottom right;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+    .chat-popover.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Benefit card hover lift */
+    .benefit-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(212, 160, 36, 0.14);
+    }
+
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s ease;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .faq-item[data-open="true"] .faq-content {
       grid-template-rows: 1fr;
@@ -87,6 +201,7 @@
     .faq-item[data-open="true"] .faq-chevron {
       transform: rotate(180deg);
     }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -98,15 +213,37 @@
       background: #1E293B;
       border-radius: 9999px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animate,
+      .reveal,
+      .panel-enter {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .pulse-dot {
+        animation: none !important;
+      }
+      .benefit-card:hover {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/85 backdrop-blur-xl">
+    <!-- Subtle Gold Reading Progress Bar -->
+    <div class="h-[2px] w-full bg-transparent">
+      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 transition-[width] duration-75"></div>
+    </div>
+
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 shadow-lg shadow-gold-500/20">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 shadow-lg shadow-gold-500/20 transition-transform duration-200 group-hover:scale-105">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v18"></path>
             <path d="M5 7h14"></path>
@@ -130,10 +267,10 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="#waitlist" class="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-obsidian-950 shadow-md shadow-gold-500/20 transition hover:bg-gold-300">
+        <a href="#waitlist" class="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-obsidian-950 shadow-md shadow-gold-500/20 transition hover:bg-gold-300 active:scale-[0.98]">
           Join Waitlist
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-slate-300 transition hover:bg-white/5 hover:text-white md:hidden">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-slate-300 transition hover:bg-white/5 hover:text-white md:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
@@ -155,33 +292,33 @@
     <!-- Hero Section -->
     <section class="hero-glow grid-bg relative overflow-hidden border-b border-white/5 pb-20 pt-16 sm:pb-28 sm:pt-24">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300">
+        <div class="hero-animate mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300">
           <span class="pulse-dot h-2 w-2 rounded-full bg-gold-400"></span>
           <span>Building India's First Legal Tech Ecosystem</span>
         </div>
 
-        <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.08]">
+        <h1 class="hero-animate hero-delay-1 mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.08]">
           Practice Law.<br />
           <span class="gold-gradient-text font-serif italic font-bold">Not Chaos.</span>
         </h1>
 
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="hero-animate hero-delay-2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
           Case management, legal research, court updates, drafting, documents, and everything else — finally in one place.
         </p>
 
-        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="#waitlist" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-semibold text-obsidian-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-300 sm:w-auto">
+        <div class="hero-animate hero-delay-3 mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#waitlist" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-semibold text-obsidian-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-300 hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto">
             <span>Become a Founding Member</span>
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </a>
-          <a href="#preview" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 sm:w-auto">
+          <a href="#preview" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] sm:w-auto">
             <span>Know more</span>
             <i data-lucide="chevron-down" class="h-4 w-4"></i>
           </a>
         </div>
 
         <!-- Live Founding Spots Pill -->
-        <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian-900/90 px-4 py-1.5 text-xs text-slate-300">
+        <div class="hero-animate hero-delay-4 mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian-900/90 px-4 py-1.5 text-xs text-slate-300">
           <i data-lucide="sparkles" class="h-3.5 w-3.5 text-gold-400"></i>
           <span id="hero-spots-text" class="font-medium text-slate-200">142 of 500 founding spots remaining</span>
         </div>
@@ -191,7 +328,7 @@
     <!-- Product Preview Section -->
     <section id="preview" class="relative py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="mx-auto max-w-3xl text-center">
+        <div class="reveal mx-auto max-w-3xl text-center">
           <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Product Preview</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Your practice, finally in control.
@@ -202,27 +339,27 @@
         </div>
 
         <!-- Feature Tabs -->
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Dashboard Preview Modules">
-          <button type="button" data-preview-tab="activity" class="preview-tab active-tab inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-xs font-semibold text-gold-300 transition sm:text-sm">
+        <div class="reveal reveal-delay-1 mt-10 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Dashboard Preview Modules">
+          <button type="button" role="tab" aria-selected="true" data-preview-tab="activity" class="preview-tab active-tab inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-xs font-semibold text-gold-300 transition sm:text-sm">
             <i data-lucide="activity" class="h-4 w-4"></i>
             <span>Real-time case activity</span>
           </button>
-          <button type="button" data-preview-tab="appointments" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="appointments" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
             <i data-lucide="calendar-clock" class="h-4 w-4"></i>
             <span>Weekly appointment tracker</span>
           </button>
-          <button type="button" data-preview-tab="ai" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="ai" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
             <i data-lucide="bot" class="h-4 w-4"></i>
             <span>Lawyerx AI legal assistant</span>
           </button>
-          <button type="button" data-preview-tab="analytics" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="analytics" class="preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm">
             <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
             <span>Win rate &amp; case analytics</span>
           </button>
         </div>
 
         <!-- Interactive Browser Frame Dashboard Mockup -->
-        <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-obsidian-900 shadow-2xl shadow-black/60">
+        <div class="reveal reveal-delay-2 mt-8 overflow-hidden rounded-2xl border border-white/10 bg-obsidian-900 shadow-2xl shadow-black/60">
           <!-- Browser Chrome -->
           <div class="flex items-center justify-between border-b border-white/10 bg-obsidian-950/90 px-4 py-3">
             <div class="flex items-center gap-2">
@@ -249,19 +386,19 @@
                 </div>
               </div>
               <div class="space-y-1 text-xs font-medium">
-                <button type="button" data-preview-tab="activity" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300">
+                <button type="button" data-preview-tab="activity" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300 transition">
                   <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
                   <span>Case Activity</span>
                 </button>
-                <button type="button" data-preview-tab="appointments" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                <button type="button" data-preview-tab="appointments" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 transition hover:bg-white/5 hover:text-white">
                   <i data-lucide="calendar" class="h-4 w-4"></i>
                   <span>Court Dates &amp; Diary</span>
                 </button>
-                <button type="button" data-preview-tab="ai" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                <button type="button" data-preview-tab="ai" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 transition hover:bg-white/5 hover:text-white">
                   <i data-lucide="sparkles" class="h-4 w-4"></i>
                   <span>Lawyerx AI Research</span>
                 </button>
-                <button type="button" data-preview-tab="analytics" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white">
+                <button type="button" data-preview-tab="analytics" class="sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 transition hover:bg-white/5 hover:text-white">
                   <i data-lucide="pie-chart" class="h-4 w-4"></i>
                   <span>Practice Analytics</span>
                 </button>
@@ -287,30 +424,30 @@
                     <p class="text-xs text-slate-400">Sample chamber docket — click status filters to inspect matters</p>
                   </div>
                   <div class="flex flex-wrap gap-1.5" id="case-filter-group">
-                    <button type="button" data-case-filter="all" class="case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950">All (4)</button>
-                    <button type="button" data-case-filter="Urgent" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Urgent</button>
-                    <button type="button" data-case-filter="Listed" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Listed</button>
-                    <button type="button" data-case-filter="Drafting" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10">Drafting</button>
+                    <button type="button" data-case-filter="all" class="case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950 transition">All (4)</button>
+                    <button type="button" data-case-filter="Urgent" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 transition hover:bg-white/10">Urgent</button>
+                    <button type="button" data-case-filter="Listed" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 transition hover:bg-white/10">Listed</button>
+                    <button type="button" data-case-filter="Drafting" class="case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 transition hover:bg-white/10">Drafting</button>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/20">
                     <p class="text-[11px] text-slate-400">Active Matters</p>
                     <p class="mt-1 text-xl font-bold text-white">38</p>
                     <p class="mt-0.5 text-[11px] text-emerald-400">+4 this month</p>
                   </div>
-                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/20">
                     <p class="text-[11px] text-slate-400">Hearings This Week</p>
                     <p class="mt-1 text-xl font-bold text-gold-300">9</p>
                     <p class="mt-0.5 text-[11px] text-slate-400">3 High Court</p>
                   </div>
-                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/20">
                     <p class="text-[11px] text-slate-400">Pending Drafts</p>
                     <p class="mt-1 text-xl font-bold text-white">5</p>
                     <p class="mt-0.5 text-[11px] text-amber-300">2 due tomorrow</p>
                   </div>
-                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/20">
                     <p class="text-[11px] text-slate-400">Client Updates Sent</p>
                     <p class="mt-1 text-xl font-bold text-white">100%</p>
                     <p class="mt-0.5 text-[11px] text-emerald-400">Auto-logged</p>
@@ -377,8 +514,8 @@
                 </div>
 
                 <form id="ai-demo-form" class="flex gap-2">
-                  <input id="ai-demo-input" type="text" placeholder="Ask about Indian statutory timelines, drafting checklists, or court procedures..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
-                  <button type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gold-400 px-4 py-2.5 text-xs font-semibold text-obsidian-950 transition hover:bg-gold-300">
+                  <input id="ai-demo-input" type="text" placeholder="Ask about Indian statutory timelines, drafting checklists, or court procedures..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />
+                  <button type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gold-400 px-4 py-2.5 text-xs font-semibold text-obsidian-950 transition hover:bg-gold-300 active:scale-[0.98]">
                     <span>Ask AI</span>
                     <i data-lucide="send" class="h-3.5 w-3.5"></i>
                   </button>
@@ -419,7 +556,7 @@
         </div>
 
         <!-- Post-Preview Manifesto Strip -->
-        <div class="mx-auto mt-12 max-w-3xl text-center">
+        <div class="reveal mx-auto mt-12 max-w-3xl text-center">
           <p class="text-base leading-relaxed text-slate-300 sm:text-lg">
             The first step toward India's Legal Operating System — starting with a powerful litigation dashboard and AI legal research built for everyday practice.
           </p>
@@ -435,7 +572,7 @@
     <!-- Why Join Early? Section -->
     <section id="benefits" class="border-t border-white/5 bg-obsidian-900/50 py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="mx-auto max-w-2xl text-center">
+        <div class="reveal mx-auto max-w-2xl text-center">
           <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Founding Chapter</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Why Join Early?</h2>
           <p class="mt-4 text-base text-slate-300">
@@ -444,7 +581,7 @@
         </div>
 
         <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+          <article class="reveal reveal-delay-1 glass-card benefit-card rounded-2xl p-6 hover:border-gold-400/35">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
               <i data-lucide="award" class="h-5 w-5"></i>
             </div>
@@ -454,7 +591,7 @@
             </p>
           </article>
 
-          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+          <article class="reveal reveal-delay-2 glass-card benefit-card rounded-2xl p-6 hover:border-gold-400/35">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
               <i data-lucide="zap" class="h-5 w-5"></i>
             </div>
@@ -464,7 +601,7 @@
             </p>
           </article>
 
-          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35">
+          <article class="reveal reveal-delay-3 glass-card benefit-card rounded-2xl p-6 hover:border-gold-400/35">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
               <i data-lucide="compass" class="h-5 w-5"></i>
             </div>
@@ -474,7 +611,7 @@
             </p>
           </article>
 
-          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35 sm:col-span-1 lg:col-span-1">
+          <article class="reveal reveal-delay-1 glass-card benefit-card rounded-2xl p-6 hover:border-gold-400/35 sm:col-span-1 lg:col-span-1">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
               <i data-lucide="gift" class="h-5 w-5"></i>
             </div>
@@ -484,7 +621,7 @@
             </p>
           </article>
 
-          <article class="glass-card rounded-2xl p-6 transition hover:border-gold-400/35 sm:col-span-2 lg:col-span-2">
+          <article class="reveal reveal-delay-2 glass-card benefit-card rounded-2xl p-6 hover:border-gold-400/35 sm:col-span-2 lg:col-span-2">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
               <i data-lucide="users" class="h-5 w-5"></i>
             </div>
@@ -499,7 +636,7 @@
 
     <!-- Editorial Pull-Quote -->
     <section class="border-y border-white/5 py-16 sm:py-24">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="reveal mx-auto max-w-4xl px-4 text-center sm:px-6">
         <i data-lucide="quote" class="mx-auto mb-5 h-8 w-8 text-gold-400/60"></i>
         <blockquote class="font-serif text-2xl italic leading-snug text-white sm:text-4xl">
           "Every minute spent managing your practice is a minute not spent practicing law."
@@ -511,7 +648,7 @@
     <section id="waitlist" class="relative py-20 sm:py-28">
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
         <!-- Left Copy Column -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="reveal lg:col-span-5 lg:sticky lg:top-24">
           <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Limited Founding Cohort</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Become a<br />
@@ -554,7 +691,7 @@
         </div>
 
         <!-- Right Form Card -->
-        <div class="glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+        <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
           <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Lawyerx</p>
@@ -567,18 +704,18 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="wl-name" class="mb-1.5 block text-xs font-semibold text-slate-300">Full Name <span class="text-rose-400">*</span></label>
-                <input id="wl-name" name="fullName" type="text" required placeholder="Adv. Rohan Sharma" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                <input id="wl-name" name="fullName" type="text" required placeholder="Adv. Rohan Sharma" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />
               </div>
               <div>
                 <label for="wl-email" class="mb-1.5 block text-xs font-semibold text-slate-300">Email Address <span class="text-rose-400">*</span></label>
-                <input id="wl-email" name="email" type="email" required placeholder="rohan@chambers.in" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                <input id="wl-email" name="email" type="email" required placeholder="rohan@chambers.in" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label for="wl-state" class="mb-1.5 block text-xs font-semibold text-slate-300">State <span class="text-rose-400">*</span></label>
-                <select id="wl-state" name="state" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                <select id="wl-state" name="state" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white transition focus:border-gold-400 focus:outline-none">
                   <option value="">Select State</option>
                   <option value="Andhra Pradesh">Andhra Pradesh</option>
                   <option value="Assam">Assam</option>
@@ -604,20 +741,20 @@
               </div>
               <div>
                 <label for="wl-city" class="mb-1.5 block text-xs font-semibold text-slate-300">City <span class="text-rose-400">*</span></label>
-                <select id="wl-city" name="city" required disabled class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-slate-400 focus:border-gold-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60">
+                <select id="wl-city" name="city" required disabled class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-slate-400 transition focus:border-gold-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60">
                   <option value="">Select City</option>
                 </select>
               </div>
               <div>
                 <label for="wl-pincode" class="mb-1.5 block text-xs font-semibold text-slate-300">Pincode <span class="text-slate-500">(optional)</span></label>
-                <input id="wl-pincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="208001" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                <input id="wl-pincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="208001" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="wl-practice" class="mb-1.5 block text-xs font-semibold text-slate-300">Practice Area <span class="text-rose-400">*</span></label>
-                <select id="wl-practice" name="practiceArea" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                <select id="wl-practice" name="practiceArea" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white transition focus:border-gold-400 focus:outline-none">
                   <option value="">Select Practice Area</option>
                   <option value="Criminal Law">Criminal Law</option>
                   <option value="Civil Litigation">Civil Litigation</option>
@@ -630,7 +767,7 @@
               </div>
               <div>
                 <label for="wl-cases" class="mb-1.5 block text-xs font-semibold text-slate-300">Active Cases <span class="text-rose-400">*</span></label>
-                <select id="wl-cases" name="activeCases" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                <select id="wl-cases" name="activeCases" required class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white transition focus:border-gold-400 focus:outline-none">
                   <option value="">Select Volume</option>
                   <option value="1 - 10 cases">1 - 10 cases</option>
                   <option value="11 - 50 cases">11 - 50 cases</option>
@@ -642,12 +779,12 @@
 
             <div>
               <label for="wl-challenge" class="mb-1.5 block text-xs font-semibold text-slate-300">What is your biggest practice management challenge? <span class="text-slate-500">(optional)</span></label>
-              <textarea id="wl-challenge" name="challenge" rows="3" placeholder="e.g., Tracking daily cause-lists across courts, organizing client follow-ups, or faster case-law research..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>
+              <textarea id="wl-challenge" name="challenge" rows="3" placeholder="e.g., Tracking daily cause-lists across courts, organizing client follow-ups, or faster case-law research..." class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none"></textarea>
             </div>
 
             <div id="wl-error" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"></div>
 
-            <button id="wl-submit-btn" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-bold text-obsidian-950 shadow-lg shadow-gold-500/20 transition hover:bg-gold-300">
+            <button id="wl-submit-btn" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-bold text-obsidian-950 shadow-lg shadow-gold-500/20 transition hover:bg-gold-300 hover:-translate-y-0.5 active:scale-[0.98]">
               <span>Become a Founding User</span>
               <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </button>
@@ -659,15 +796,15 @@
     <!-- FAQ Section -->
     <section id="faq" class="border-t border-white/5 bg-obsidian-900/40 py-20 sm:py-28">
       <div class="mx-auto max-w-3xl px-4 sm:px-6">
-        <div class="text-center">
+        <div class="reveal text-center">
           <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Questions &amp; Answers</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Frequently Asked Questions</h2>
           <p class="mt-3 text-sm text-slate-400 sm:text-base">Everything you need to know about Lawyerx.</p>
         </div>
 
         <div class="mt-10 space-y-3" id="faq-list">
-          <div class="faq-item glass-card rounded-2xl" data-open="true">
-            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+          <div class="reveal reveal-delay-1 faq-item glass-card rounded-2xl transition hover:border-white/15" data-open="true">
+            <button type="button" aria-expanded="true" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
               <span class="text-sm font-semibold text-white sm:text-base">What is Lawyerx?</span>
               <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
             </button>
@@ -678,8 +815,8 @@
             </div>
           </div>
 
-          <div class="faq-item glass-card rounded-2xl" data-open="false">
-            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+          <div class="reveal reveal-delay-2 faq-item glass-card rounded-2xl transition hover:border-white/15" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
               <span class="text-sm font-semibold text-white sm:text-base">Is Lawyerx free for lawyers?</span>
               <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
             </button>
@@ -690,8 +827,8 @@
             </div>
           </div>
 
-          <div class="faq-item glass-card rounded-2xl" data-open="false">
-            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+          <div class="reveal reveal-delay-3 faq-item glass-card rounded-2xl transition hover:border-white/15" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
               <span class="text-sm font-semibold text-white sm:text-base">Which lawyers can use Lawyerx?</span>
               <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
             </button>
@@ -702,8 +839,8 @@
             </div>
           </div>
 
-          <div class="faq-item glass-card rounded-2xl" data-open="false">
-            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+          <div class="reveal reveal-delay-4 faq-item glass-card rounded-2xl transition hover:border-white/15" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
               <span class="text-sm font-semibold text-white sm:text-base">What makes Lawyerx different from other legal software?</span>
               <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-gold-400 transition-transform duration-200"></i>
             </button>
@@ -772,14 +909,14 @@
   </footer>
 
   <!-- Waitlist Verification & Success Overlay Modal -->
-  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="glass-card w-full max-w-md rounded-2xl p-8 text-center shadow-2xl">
+  <div id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-modal-heading" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="modal-card glass-card w-full max-w-md rounded-2xl p-8 text-center shadow-2xl">
       <div id="verify-stage-loading">
         <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
           <i data-lucide="loader-2" class="h-6 w-6 animate-spin"></i>
         </div>
         <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-gold-400">Lawyerx</p>
-        <h3 class="mt-1 text-xl font-bold text-white">Verifying your details…</h3>
+        <h3 id="verify-modal-heading" class="mt-1 text-xl font-bold text-white">Verifying your details…</h3>
         <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/10">
           <div id="verify-progress-bar" class="h-full rounded-full bg-gold-400 transition-all duration-150" style="width: 0%;"></div>
         </div>
@@ -794,7 +931,7 @@
         <h3 class="mt-5 text-2xl font-bold text-white">You're in!</h3>
         <p class="mt-1 text-sm text-gold-300">Welcome to the founding chapter.</p>
         <div id="verify-summary" class="mt-5 rounded-xl border border-white/10 bg-obsidian-950/80 p-4 text-left text-xs leading-relaxed text-slate-300"></div>
-        <button id="verify-close-btn" type="button" class="mt-6 w-full rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-obsidian-950 transition hover:bg-gold-300">
+        <button id="verify-close-btn" type="button" class="mt-6 w-full rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-obsidian-950 transition hover:bg-gold-300 active:scale-[0.98]">
           Back to Lawyerx
         </button>
       </div>
@@ -802,8 +939,8 @@
   </div>
 
   <!-- Info / Secondary Page Modal (About, Contact, Privacy, Terms) -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="glass-card relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
+  <div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="modal-card glass-card relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
       <button id="info-modal-close" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-white/10 p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
@@ -816,13 +953,13 @@
   <!-- Floating Support Chat Widget -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
     <!-- Greeting Bubble -->
-    <div id="chat-greeting" class="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-slate-200 shadow-xl">
+    <div id="chat-greeting" class="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-slate-200 shadow-xl transition">
       <span>Need help? Ask me anything about Lawyerx!</span>
       <button id="chat-greeting-dismiss" type="button" aria-label="Dismiss greeting" class="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-white">&times;</button>
     </div>
 
     <!-- Chat Window -->
-    <div id="chat-panel" class="hidden w-[330px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-white/15 bg-obsidian-900 shadow-2xl">
+    <div id="chat-panel" class="chat-popover absolute bottom-16 right-0 w-[330px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-white/15 bg-obsidian-900 shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 bg-obsidian-950 px-4 py-3.5">
         <div class="flex items-center gap-2.5">
           <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400 text-xs font-bold text-obsidian-950">Lx</div>
@@ -843,29 +980,29 @@
       </div>
 
       <div class="flex flex-wrap gap-1.5 border-t border-white/5 bg-obsidian-950/60 px-3 py-2">
-        <button type="button" data-support-q="Is beta free?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Is beta free?</button>
-        <button type="button" data-support-q="What features are included?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Features</button>
-        <button type="button" data-support-q="How is my data protected?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:border-gold-400/40 hover:text-gold-300">Privacy</button>
+        <button type="button" data-support-q="Is beta free?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold-400/40 hover:text-gold-300">Is beta free?</button>
+        <button type="button" data-support-q="What features are included?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold-400/40 hover:text-gold-300">Features</button>
+        <button type="button" data-support-q="How is my data protected?" class="support-chip rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold-400/40 hover:text-gold-300">Privacy</button>
       </div>
 
       <form id="support-form" class="flex items-center gap-2 border-t border-white/10 bg-obsidian-950 p-3">
-        <input id="support-input" type="text" placeholder="Type your question..." class="w-full rounded-lg border border-white/10 bg-obsidian-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
-        <button type="submit" aria-label="Send message" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-400 text-obsidian-950 transition hover:bg-gold-300">
+        <input id="support-input" type="text" placeholder="Type your question..." class="w-full rounded-lg border border-white/10 bg-obsidian-900 px-3 py-2 text-xs text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />
+        <button type="submit" aria-label="Send message" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-400 text-obsidian-950 transition hover:bg-gold-300 active:scale-[0.96]">
           <i data-lucide="send" class="h-3.5 w-3.5"></i>
         </button>
       </form>
       <div class="bg-obsidian-950 pb-2 text-center text-[10px] text-slate-500">Powered by Lawyerx</div>
     </div>
 
-    <!-- Launcher Button -->
-    <button id="chat-toggle-btn" type="button" aria-label="Open Lawyerx Support" class="relative flex h-13 w-13 items-center justify-center rounded-full bg-gold-400 p-3.5 text-obsidian-950 shadow-xl shadow-gold-500/25 transition hover:scale-105 hover:bg-gold-300">
+    <!-- Launcher Button (fixed h-14 w-14 for Tailwind v3) -->
+    <button id="chat-toggle-btn" type="button" aria-label="Open Lawyerx Support" aria-expanded="false" class="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold-400 text-obsidian-950 shadow-xl shadow-gold-500/25 transition hover:scale-105 hover:bg-gold-300 active:scale-95">
       <i data-lucide="message-circle" class="h-6 w-6"></i>
       <span id="chat-badge" class="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white ring-2 ring-obsidian-950">1</span>
     </button>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-gold-400/30 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-gold-300 opacity-0 shadow-2xl transition-all duration-300"></div>
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-gold-400/30 bg-obsidian-900 px-4 py-2.5 text-xs font-medium text-gold-300 opacity-0 shadow-2xl transition-all duration-300"></div>
 
   <script>
     (function () {
@@ -886,6 +1023,38 @@
         } catch (e) {
           // Ignore storage errors in restricted environments
         }
+      }
+
+      // Scroll Progress Bar
+      const scrollProgressEl = document.getElementById('scroll-progress');
+      function updateScrollProgress() {
+        if (!scrollProgressEl) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        scrollProgressEl.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // Scroll-Reveal Observer
+      const revealNodes = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+        revealNodes.forEach(function (node) {
+          revealObserver.observe(node);
+        });
+      } else {
+        revealNodes.forEach(function (node) {
+          node.classList.add('is-visible');
+        });
       }
 
       // Toast helper
@@ -927,13 +1096,18 @@
       // Mobile Navigation Toggle
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
+      function setMobileMenu(open) {
+        if (!mobileBtn || !mobileMenu) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
       if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener('click', function () {
-          mobileMenu.classList.toggle('hidden');
+          setMobileMenu(mobileMenu.classList.contains('hidden'));
         });
         mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
           link.addEventListener('click', function () {
-            mobileMenu.classList.add('hidden');
+            setMobileMenu(false);
           });
         });
       }
@@ -956,7 +1130,7 @@
             : c.status === 'Listed'
               ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
               : 'border-amber-400/30 bg-amber-400/10 text-amber-300';
-          return '<tr class="hover:bg-white/[0.02]">' +
+          return '<tr class="transition hover:bg-white/[0.03]">' +
             '<td class="px-4 py-3"><p class="font-semibold text-white">' + c.title + '</p><p class="text-[11px] text-slate-400">' + c.cnr + '</p></td>' +
             '<td class="px-4 py-3 text-slate-300">' + c.court + '</td>' +
             '<td class="px-4 py-3 text-slate-300">' + c.stage + '</td>' +
@@ -970,9 +1144,9 @@
         btn.addEventListener('click', function () {
           const filter = btn.getAttribute('data-case-filter');
           document.querySelectorAll('.case-filter-btn').forEach(function (b) {
-            b.className = 'case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-white/10';
+            b.className = 'case-filter-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 transition hover:bg-white/10';
           });
-          btn.className = 'case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950';
+          btn.className = 'case-filter-btn rounded-lg bg-gold-400 px-3 py-1 text-xs font-semibold text-obsidian-950 transition';
           renderCases(filter);
         });
       });
@@ -1029,7 +1203,7 @@
         });
 
         list.innerHTML = WEEKLY_SCHEDULE[activeDay].map(function (item) {
-          return '<div class="flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-obsidian-950/70 p-4 sm:flex-row sm:items-center">' +
+          return '<div class="panel-enter flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-obsidian-950/70 p-4 transition hover:border-white/20 sm:flex-row sm:items-center">' +
             '<div class="flex items-start gap-3">' +
               '<span class="rounded-lg border border-gold-400/25 bg-gold-400/10 px-2.5 py-1 text-xs font-semibold text-gold-300 whitespace-nowrap">' + item.time + '</span>' +
               '<div><p class="text-sm font-semibold text-white">' + item.title + '</p><p class="text-xs text-slate-400">' + item.type + '</p></div>' +
@@ -1052,8 +1226,8 @@
         if (!log) return;
         const div = document.createElement('div');
         div.className = isUser
-          ? 'ml-auto max-w-[85%] rounded-lg bg-white/10 p-3 text-slate-100'
-          : 'rounded-lg border border-gold-400/20 bg-gold-400/5 p-3 text-slate-200';
+          ? 'panel-enter ml-auto max-w-[85%] rounded-lg bg-white/10 p-3 text-slate-100'
+          : 'panel-enter rounded-lg border border-gold-400/20 bg-gold-400/5 p-3 text-slate-200';
         const title = document.createElement('p');
         title.className = isUser ? 'font-semibold text-slate-300' : 'font-semibold text-gold-300';
         title.textContent = sender;
@@ -1164,16 +1338,22 @@
         chartsInitialized = true;
       }
 
-      // Preview Tab Switching (syncs top pills + sidebar)
+      // Preview Tab Switching (syncs top pills + sidebar + smooth fade-in)
       function switchPreviewTab(tabId) {
         document.querySelectorAll('.preview-panel').forEach(function (panel) {
           panel.classList.add('hidden');
+          panel.classList.remove('panel-enter');
         });
         const target = document.getElementById('panel-' + tabId);
-        if (target) target.classList.remove('hidden');
+        if (target) {
+          target.classList.remove('hidden');
+          void target.offsetWidth;
+          target.classList.add('panel-enter');
+        }
 
         document.querySelectorAll('.preview-tab').forEach(function (btn) {
           const active = btn.getAttribute('data-preview-tab') === tabId;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
           btn.className = active
             ? 'preview-tab active-tab inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-xs font-semibold text-gold-300 transition sm:text-sm'
             : 'preview-tab inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:text-sm';
@@ -1182,8 +1362,8 @@
         document.querySelectorAll('.sidebar-tab').forEach(function (btn) {
           const active = btn.getAttribute('data-preview-tab') === tabId;
           btn.className = active
-            ? 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300'
-            : 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 hover:bg-white/5 hover:text-white';
+            ? 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg bg-gold-400/15 px-3 py-2.5 text-left text-gold-300 transition'
+            : 'sidebar-tab flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-slate-400 transition hover:bg-white/5 hover:text-white';
         });
 
         if (tabId === 'analytics') {
@@ -1254,6 +1434,15 @@
       const verifySummary = document.getElementById('verify-summary');
       let verifyInterval = null;
 
+      function openVerifyModal() {
+        if (!verifyModal) return;
+        verifyModal.classList.add('is-open');
+      }
+      function closeVerifyModal() {
+        if (!verifyModal) return;
+        verifyModal.classList.remove('is-open');
+      }
+
       if (waitlistForm) {
         waitlistForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -1288,8 +1477,7 @@
           verifyDone.classList.add('hidden');
           verifyBar.style.width = '0%';
           verifyPct.textContent = '0%';
-          verifyModal.classList.remove('hidden');
-          verifyModal.classList.add('flex');
+          openVerifyModal();
 
           let pct = 0;
           clearInterval(verifyInterval);
@@ -1321,9 +1509,11 @@
 
       const verifyCloseBtn = document.getElementById('verify-close-btn');
       if (verifyCloseBtn && verifyModal) {
-        verifyCloseBtn.addEventListener('click', function () {
-          verifyModal.classList.add('hidden');
-          verifyModal.classList.remove('flex');
+        verifyCloseBtn.addEventListener('click', closeVerifyModal);
+        verifyModal.addEventListener('click', function (e) {
+          if (e.target === verifyModal && !verifyDone.classList.contains('hidden')) {
+            closeVerifyModal();
+          }
         });
       }
 
@@ -1334,8 +1524,12 @@
           const isOpen = item.getAttribute('data-open') === 'true';
           document.querySelectorAll('.faq-item').forEach(function (el) {
             el.setAttribute('data-open', 'false');
+            const btn = el.querySelector('.faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
           });
-          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          const nextOpen = !isOpen;
+          item.setAttribute('data-open', nextOpen ? 'true' : 'false');
+          trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
         });
       });
 
@@ -1352,10 +1546,10 @@
           title: 'Get in touch with the Lawyerx team',
           html: '<p>Whether you\'re an advocate joining the founding cohort or exploring a partnership, send us a quick message below.</p>' +
             '<form id="modal-contact-form" class="mt-3 space-y-3">' +
-              '<input id="mc-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />' +
-              '<input id="mc-email" type="email" required placeholder="Your Email" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />' +
-              '<textarea id="mc-msg" rows="3" required placeholder="How can we help?" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>' +
-              '<button type="submit" class="w-full rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-gold-300">Send Message</button>' +
+              '<input id="mc-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />' +
+              '<input id="mc-email" type="email" required placeholder="Your Email" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none" />' +
+              '<textarea id="mc-msg" rows="3" required placeholder="How can we help?" class="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-gold-400 focus:outline-none"></textarea>' +
+              '<button type="submit" class="w-full rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-semibold text-obsidian-950 transition hover:bg-gold-300 active:scale-[0.98]">Send Message</button>' +
             '</form>'
         },
         privacy: {
@@ -1378,21 +1572,24 @@
       const infoTitle = document.getElementById('info-modal-title');
       const infoBody = document.getElementById('info-modal-body');
 
+      function closeInfoModal() {
+        if (!infoModal) return;
+        infoModal.classList.remove('is-open');
+      }
+
       function openInfoModal(key) {
         const data = MODAL_CONTENT[key];
         if (!data || !infoModal) return;
         infoEyebrow.textContent = data.eyebrow;
         infoTitle.textContent = data.title;
         infoBody.innerHTML = data.html;
-        infoModal.classList.remove('hidden');
-        infoModal.classList.add('flex');
+        infoModal.classList.add('is-open');
 
         const contactForm = document.getElementById('modal-contact-form');
         if (contactForm) {
           contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            infoModal.classList.add('hidden');
-            infoModal.classList.remove('flex');
+            closeInfoModal();
             showToast('Message received! Our team will get back to you shortly.');
           });
         }
@@ -1406,14 +1603,10 @@
 
       const infoClose = document.getElementById('info-modal-close');
       if (infoClose && infoModal) {
-        infoClose.addEventListener('click', function () {
-          infoModal.classList.add('hidden');
-          infoModal.classList.remove('flex');
-        });
+        infoClose.addEventListener('click', closeInfoModal);
         infoModal.addEventListener('click', function (e) {
           if (e.target === infoModal) {
-            infoModal.classList.add('hidden');
-            infoModal.classList.remove('flex');
+            closeInfoModal();
           }
         });
       }
@@ -1467,13 +1660,14 @@
       const supportInput = document.getElementById('support-input');
 
       function toggleChat(forceOpen) {
-        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : chatPanel.classList.contains('hidden');
+        if (!chatPanel) return;
+        const isCurrentlyOpen = chatPanel.classList.contains('is-open');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+        chatPanel.classList.toggle('is-open', shouldOpen);
+        if (chatToggleBtn) chatToggleBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
         if (shouldOpen) {
-          chatPanel.classList.remove('hidden');
-          chatGreeting.classList.add('hidden');
-          chatBadge.classList.add('hidden');
-        } else {
-          chatPanel.classList.add('hidden');
+          if (chatGreeting) chatGreeting.classList.add('hidden');
+          if (chatBadge) chatBadge.classList.add('hidden');
         }
       }
 
@@ -1488,8 +1682,8 @@
       function addSupportBubble(text, isUser) {
         const div = document.createElement('div');
         div.className = isUser
-          ? 'ml-auto max-w-[85%] rounded-xl rounded-tr-none bg-gold-400 px-3 py-2 font-medium text-obsidian-950'
-          : 'rounded-xl rounded-tl-none border border-white/10 bg-white/[0.04] p-3 text-slate-200';
+          ? 'panel-enter ml-auto max-w-[85%] rounded-xl rounded-tr-none bg-gold-400 px-3 py-2 font-medium text-obsidian-950'
+          : 'panel-enter rounded-xl rounded-tl-none border border-white/10 bg-white/[0.04] p-3 text-slate-200';
         div.textContent = text;
         supportMessages.appendChild(div);
         supportMessages.scrollTop = supportMessages.scrollHeight;
@@ -1527,6 +1721,23 @@
           supportInput.value = '';
         });
       }
+
+      // Global Escape key handler for modals, chat popover, and mobile drawer
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (infoModal && infoModal.classList.contains('is-open')) {
+          closeInfoModal();
+        }
+        if (verifyModal && verifyModal.classList.contains('is-open') && verifyDone && !verifyDone.classList.contains('hidden')) {
+          closeVerifyModal();
+        }
+        if (chatPanel && chatPanel.classList.contains('is-open')) {
+          toggleChat(false);
+        }
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          setMobileMenu(false);
+        }
+      });
 
       // Initialize Lucide icons
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
