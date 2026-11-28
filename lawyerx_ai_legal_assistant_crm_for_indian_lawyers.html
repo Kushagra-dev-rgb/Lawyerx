@@ -1797,12 +1797,31 @@
         }, 2800);
       }
 
+      // API Base URL for FastAPI backend
+      const API_BASE_URL = 'http://127.0.0.1:8000';
+
       // State & Spots Counter
-      const TOTAL_SPOTS = 500;
+      let TOTAL_SPOTS = 500;
       let claimedSpots = readStore('lawyerx_claimed_spots', 358);
       if (typeof claimedSpots !== 'number' || claimedSpots < 358 || claimedSpots > TOTAL_SPOTS) {
         claimedSpots = 358;
       }
+
+      // Fetch live spots from backend on page load
+      (function fetchSpots() {
+        fetch(API_BASE_URL + '/api/spots')
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && typeof data.total === 'number' && typeof data.claimed === 'number') {
+              TOTAL_SPOTS = data.total;
+              claimedSpots = data.claimed;
+              renderSpots();
+            }
+          })
+          .catch(function () {
+            // Server offline — keep local defaults silently
+          });
+      })();
 
       function renderSpots() {
         const remaining = Math.max(0, TOTAL_SPOTS - claimedSpots);
@@ -2363,6 +2382,7 @@
           const pincode = document.getElementById('wl-pincode').value.trim();
           const practice = document.getElementById('wl-practice').value;
           const cases = document.getElementById('wl-cases').value;
+          const challenge = (document.getElementById('wl-challenge').value || '').trim();
 
           if (!name || !email || !state || !city || !practice || !cases) {
             errEl.textContent = 'Please fill in all required fields marked with *.';
@@ -2396,6 +2416,26 @@
           const durationMs = prefersReducedMotion() ? 180 : 1250;
           const startTime = performance.now();
 
+          // Fire the POST to the backend in parallel with the verification animation
+          const apiPromise = fetch(API_BASE_URL + '/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fullName: name,
+              email: email,
+              state: state,
+              city: city,
+              pincode: pincode,
+              practiceArea: practice,
+              activeCases: cases,
+              challenge: challenge
+            })
+          }).then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          });
+
           function animateProgress(now) {
             const elapsed = now - startTime;
             const rawT = Math.min(1, elapsed / durationMs);
@@ -2422,45 +2462,70 @@
             }
 
             verifyRafId = null;
-            if (claimedSpots < TOTAL_SPOTS) {
-              claimedSpots += 1;
+
+            // Wait for the API response after the animation finishes
+            apiPromise.then(function (result) {
+              if (!result.ok) {
+                // Error from backend (409 duplicate, 400, 502, etc.)
+                closeVerifyModal();
+                isSubmittingWaitlist = false;
+                if (wlSubmitBtn) wlSubmitBtn.disabled = false;
+                errEl.textContent = result.data.detail || 'Something went wrong. Please try again.';
+                errEl.classList.remove('hidden');
+                return;
+              }
+
+              var data = result.data;
+
+              // Update spots from backend response
+              if (typeof data.claimed === 'number') claimedSpots = data.claimed;
+              if (typeof data.total === 'number') TOTAL_SPOTS = data.total;
               writeStore('lawyerx_claimed_spots', claimedSpots);
               renderSpots();
-            }
 
-            const memberData = {
-              seat: claimedSpots,
-              name: name,
-              email: email,
-              state: state,
-              city: city,
-              practice: practice,
-              cases: cases
-            };
-            writeStore('lawyerx_founding_member', memberData);
+              var seatNumber = data.seat || claimedSpots;
 
-            if (verifySeatBadge) {
-              verifySeatBadge.textContent = 'Founding Member #' + memberData.seat + ' of ' + TOTAL_SPOTS;
-            }
-            verifySummary.innerHTML = buildSummaryHtml(memberData);
+              var memberData = {
+                seat: seatNumber,
+                name: name,
+                email: email,
+                state: state,
+                city: city,
+                practice: practice,
+                cases: cases
+              };
+              writeStore('lawyerx_founding_member', memberData);
 
-            // Transition smoothly to success stage & trigger SVG checkmark + confetti
-            verifyLoading.classList.add('hidden');
-            verifyDone.classList.remove('hidden');
-            void verifyDone.offsetWidth;
-            verifyDone.classList.add('stage-enter', 'play-success');
-            fireCelebrationConfetti();
+              if (verifySeatBadge) {
+                verifySeatBadge.textContent = 'Founding Member #' + seatNumber + ' of ' + TOTAL_SPOTS;
+              }
+              verifySummary.innerHTML = buildSummaryHtml(memberData);
 
-            // Update underlying waitlist card to confirmed state & reset form safely
-            showConfirmedInPageCard(memberData);
-            waitlistForm.reset();
-            citySelect.innerHTML = '<option value="">Select City</option>';
-            citySelect.disabled = true;
-            citySelect.classList.remove('text-white');
-            citySelect.classList.add('text-slate-400');
+              // Transition smoothly to success stage & trigger SVG checkmark + confetti
+              verifyLoading.classList.add('hidden');
+              verifyDone.classList.remove('hidden');
+              void verifyDone.offsetWidth;
+              verifyDone.classList.add('stage-enter', 'play-success');
+              fireCelebrationConfetti();
 
-            isSubmittingWaitlist = false;
-            if (wlSubmitBtn) wlSubmitBtn.disabled = false;
+              // Update underlying waitlist card to confirmed state & reset form safely
+              showConfirmedInPageCard(memberData);
+              waitlistForm.reset();
+              citySelect.innerHTML = '<option value="">Select City</option>';
+              citySelect.disabled = true;
+              citySelect.classList.remove('text-white');
+              citySelect.classList.add('text-slate-400');
+
+              isSubmittingWaitlist = false;
+              if (wlSubmitBtn) wlSubmitBtn.disabled = false;
+            }).catch(function () {
+              // Network error — close modal cleanly and show error
+              closeVerifyModal();
+              isSubmittingWaitlist = false;
+              if (wlSubmitBtn) wlSubmitBtn.disabled = false;
+              errEl.textContent = 'Could not reach the server. Please try again later.';
+              errEl.classList.remove('hidden');
+            });
           }
 
           verifyRafId = requestAnimationFrame(animateProgress);
@@ -2568,8 +2633,25 @@
         if (contactForm) {
           contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            closeInfoModal();
-            showToast('Message received! Our team will get back to you shortly.');
+            var cName = (document.getElementById('mc-name') || {}).value || '';
+            var cEmail = (document.getElementById('mc-email') || {}).value || '';
+            var cMsg = (document.getElementById('mc-msg') || {}).value || '';
+            fetch(API_BASE_URL + '/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: cName.trim(), email: cEmail.trim(), message: cMsg.trim() })
+            }).then(function (res) {
+              if (res.ok) {
+                closeInfoModal();
+                showToast('Message received! Our team will get back to you shortly.');
+              } else {
+                return res.json().then(function (d) {
+                  showToast(d.detail || 'Failed to send message. Please try again.');
+                });
+              }
+            }).catch(function () {
+              showToast('Could not reach the server. Please try again later.');
+            });
           });
         }
       }
