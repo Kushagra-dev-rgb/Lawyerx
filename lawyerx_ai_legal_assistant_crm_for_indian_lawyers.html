@@ -24,25 +24,6 @@
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2306080E'/%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='7.5' fill='none' stroke='%23F5C451' stroke-width='1.5'/%3E%3Cg transform='translate(6,6)' fill='none' stroke='%23F5C451' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M5 7h14'/%3E%3Cpath d='M7 7l-3 7h6l-3-7z'/%3E%3Cpath d='M17 7l-3 7h6l-3-7z'/%3E%3Cpath d='M8 21h8'/%3E%3C/g%3E%3C/svg%3E" />
 
-  <meta name="description"
-    content="Lawyerx is India's AI-powered litigation workspace and CRM for advocates. Case management, cause-list tracking, AI legal research, and drafting in one intelligent dashboard." />
-  <meta name="theme-color" content="#06080E" />
-
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lawyerx" />
-  <meta property="og:title" content="Lawyerx — Practice Law. Not Chaos." />
-  <meta property="og:description"
-    content="Case management, AI legal research, court updates, and client CRM built for Indian lawyers. Join the Founding 500 early access cohort." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lawyerx — AI Legal Assistant &amp; CRM for Indian Lawyers" />
-  <meta name="twitter:description"
-    content="Case management, AI legal research, court updates, and client CRM built for Indian lawyers." />
-
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2306080E'/%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='7.5' fill='none' stroke='%23F5C451' stroke-width='1.5'/%3E%3Cg transform='translate(6,6)' fill='none' stroke='%23F5C451' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M5 7h14'/%3E%3Cpath d='M7 7l-3 7h6l-3-7z'/%3E%3Cpath d='M17 7l-3 7h6l-3-7z'/%3E%3Cpath d='M8 21h8'/%3E%3C/g%3E%3C/svg%3E" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -391,6 +372,142 @@
       transition: box-shadow 0.45s ease;
     }
 
+    /* Dynamic Professional Ambient Background */
+    @keyframes orbDriftA {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(4vw, 3vh, 0) scale(1.08);
+      }
+    }
+
+    @keyframes orbDriftB {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(-4vw, -3.5vh, 0) scale(1.1);
+      }
+    }
+
+    @keyframes orbDriftC {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(3vw, -4vh, 0) scale(1.06);
+      }
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(88px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .ambient-orb-1 {
+      top: -10%;
+      left: 10%;
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, rgba(212, 160, 36, 0.14) 0%, rgba(6, 8, 14, 0) 72%);
+      animation: orbDriftA 22s ease-in-out infinite;
+    }
+
+    .ambient-orb-2 {
+      top: 32%;
+      right: -8%;
+      width: 38vw;
+      height: 38vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.09) 0%, rgba(6, 8, 14, 0) 72%);
+      animation: orbDriftB 26s ease-in-out infinite;
+    }
+
+    .ambient-orb-3 {
+      bottom: -8%;
+      left: 24%;
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.07) 0%, rgba(212, 160, 36, 0.05) 45%, rgba(6, 8, 14, 0) 74%);
+      animation: orbDriftC 30s ease-in-out infinite;
+    }
+
+    /* Enhanced Waitlist Card Spotlight & Cursor Sheen */
+    .waitlist-card-interactive {
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .waitlist-card-interactive::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(245, 196, 81, 0.11), transparent 65%);
+    }
+
+    .waitlist-card-interactive:hover::before {
+      opacity: 1;
+    }
+
+    .waitlist-spotlight {
+      border-color: rgba(245, 196, 81, 0.5) !important;
+      box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.35), 0 0 42px -8px rgba(212, 160, 36, 0.28);
+    }
+
+    /* Celebratory Floating Bubbles in Post-Signup Modal */
+    @keyframes floatBubbleUp {
+      0% {
+        transform: translate3d(0, 18px, 0) scale(0.65);
+        opacity: 0;
+      }
+
+      18% {
+        opacity: 0.72;
+      }
+
+      82% {
+        opacity: 0.45;
+      }
+
+      100% {
+        transform: translate3d(var(--drift-x, 12px), -108vh, 0) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    .success-bubble {
+      position: absolute;
+      bottom: -36px;
+      border-radius: 9999px;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(2px);
+      will-change: transform, opacity;
+      animation: floatBubbleUp var(--dur, 6s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .hero-animate,
@@ -411,8 +528,14 @@
       }
 
       .success-halo,
-      .pulse-dot {
+      .pulse-dot,
+      .ambient-orb,
+      .success-bubble {
         animation: none !important;
+      }
+
+      .success-bubble {
+        display: none !important;
       }
 
       .benefit-card:hover {
@@ -423,6 +546,14 @@
 </head>
 
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Dynamic Professional Ambient Background Layer -->
+  <div id="dynamic-bg-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <canvas id="ambient-bg-canvas" class="h-full w-full opacity-80"></canvas>
+  </div>
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/85 backdrop-blur-xl">
@@ -462,7 +593,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="#waitlist"
+        <a href="#waitlist" data-cta-waitlist="true"
           class="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-obsidian-950 shadow-md shadow-gold-500/20 transition hover:bg-gold-300 active:scale-[0.98]">
           Join Waitlist
         </a>
@@ -489,7 +620,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="relative z-10">
     <!-- Hero Section -->
     <section class="hero-glow grid-bg relative overflow-hidden border-b border-white/5 pb-20 pt-16 sm:pb-28 sm:pt-24">
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
@@ -945,7 +1076,8 @@
         </div>
 
         <!-- Right Form Card -->
-        <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+        <div id="waitlist-form-card"
+          class="reveal reveal-delay-1 glass-card waitlist-card-interactive rounded-2xl p-6 sm:p-8 lg:col-span-7">
           <!-- Post-Signup In-Page Confirmed Card -->
           <div id="waitlist-confirmed-card" class="hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -1224,7 +1356,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 bg-obsidian-950 py-14">
+  <footer class="relative z-10 border-t border-white/10 bg-obsidian-950/90 backdrop-blur-md py-14">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
         <div class="md:col-span-5">
@@ -1245,7 +1377,7 @@
             <li><button type="button" data-modal-open="about" class="transition hover:text-white">About Us</button></li>
             <li><button type="button" data-modal-open="contact" class="transition hover:text-white">Contact</button>
             </li>
-            <li><a href="#waitlist" class="transition hover:text-white">Join Waitlist</a></li>
+            <li><a href="#waitlist" data-cta-waitlist="true" class="transition hover:text-white">Join Waitlist</a></li>
           </ul>
         </div>
 
@@ -1288,9 +1420,12 @@
 
   <!-- Waitlist Verification & Success Overlay Modal -->
   <div id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-modal-heading"
-    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/80 p-4 backdrop-blur-sm">
+    <!-- Floating Celebration Bubbles Layer (activated on signup success) -->
+    <div id="success-bubbles-layer" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    </div>
     <div
-      class="modal-card glass-card relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
+      class="modal-card glass-card relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
       <div id="verify-stage-loading" class="py-2">
         <div
           class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-400/25 bg-gold-400/10 text-gold-300 shadow-lg shadow-gold-500/10">
@@ -1472,6 +1607,148 @@
           // Ignore storage errors in restricted environments
         }
       }
+
+      // Dynamic Interactive Ambient Canvas Background (Particles + Subtle Constellation Links)
+      let celebrateUntil = 0;
+      function triggerCanvasCelebration() {
+        celebrateUntil = performance.now() + 3400;
+      }
+
+      (function initAmbientCanvas() {
+        const canvas = document.getElementById('ambient-bg-canvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let particles = [];
+        let pointer = { x: -9999, y: -9999, active: false };
+        let rafId = null;
+
+        function setupCanvas() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = width < 768 ? 22 : 44;
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            const isGold = i % 3 !== 0;
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: (Math.random() - 0.5) * 0.28 - 0.05,
+              r: Math.random() * 1.6 + 0.8,
+              alpha: Math.random() * 0.35 + 0.16,
+              gold: isGold
+            });
+          }
+        }
+
+        function drawFrame(now) {
+          ctx.clearRect(0, 0, width, height);
+          const celebrating = now < celebrateUntil;
+          const speedBoost = celebrating ? 2.1 : 1;
+          const linkDist = width < 768 ? 95 : 135;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!reduced) {
+              p.x += p.vx * speedBoost;
+              p.y += p.vy * speedBoost;
+              if (p.x < -20) p.x = width + 20;
+              if (p.x > width + 20) p.x = -20;
+              if (p.y < -20) p.y = height + 20;
+              if (p.y > height + 20) p.y = -20;
+            }
+
+            // Subtle pointer repulsion / parallax glow
+            if (pointer.active && !reduced) {
+              const dx = p.x - pointer.x;
+              const dy = p.y - pointer.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < 18000 && distSq > 1) {
+                const dist = Math.sqrt(distSq);
+                p.x += (dx / dist) * 0.22;
+                p.y += (dy / dist) * 0.22;
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, celebrating ? p.r * 1.25 : p.r, 0, Math.PI * 2);
+            if (celebrating) {
+              ctx.fillStyle = p.gold
+                ? 'rgba(245, 196, 81, ' + Math.min(0.75, p.alpha + 0.25) + ')'
+                : 'rgba(52, 211, 153, ' + Math.min(0.72, p.alpha + 0.22) + ')';
+            } else {
+              ctx.fillStyle = p.gold
+                ? 'rgba(245, 196, 81, ' + p.alpha + ')'
+                : 'rgba(125, 211, 252, ' + (p.alpha * 0.7) + ')';
+            }
+            ctx.fill();
+
+            // Subtle constellation links
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < linkDist) {
+                const lineAlpha = (1 - dist / linkDist) * (celebrating ? 0.14 : 0.065);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = celebrating
+                  ? 'rgba(245, 196, 81, ' + lineAlpha + ')'
+                  : 'rgba(245, 196, 81, ' + lineAlpha + ')';
+                ctx.lineWidth = 0.75;
+                ctx.stroke();
+              }
+            }
+          }
+
+          if (!reduced) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        setupCanvas();
+        drawFrame(performance.now());
+
+        let resizeTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            setupCanvas();
+            if (reduced) drawFrame(performance.now());
+          }, 180);
+        }, { passive: true });
+
+        window.addEventListener('pointermove', function (e) {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener('pointerleave', function () {
+          pointer.active = false;
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', function () {
+          if (reduced) return;
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            rafId = requestAnimationFrame(drawFrame);
+          }
+        });
+      })();
 
       // Scroll Progress Bar
       const scrollProgressEl = document.getElementById('scroll-progress');
@@ -1872,11 +2149,27 @@
         });
       }
 
-      // Smooth CTA navigation to Waitlist with focus
+      // Interactive Cursor Sheen on Waitlist Card
+      const waitlistCardEl = document.getElementById('waitlist-form-card');
+      if (waitlistCardEl) {
+        waitlistCardEl.addEventListener('pointermove', function (e) {
+          const rect = waitlistCardEl.getBoundingClientRect();
+          waitlistCardEl.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          waitlistCardEl.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      }
+
+      // Smooth CTA navigation to Waitlist with spotlight & focus
       document.querySelectorAll('[data-cta-waitlist]').forEach(function (cta) {
         cta.addEventListener('click', function () {
           const confirmedCard = document.getElementById('waitlist-confirmed-card');
           const nameInput = document.getElementById('wl-name');
+          if (waitlistCardEl) {
+            waitlistCardEl.classList.add('waitlist-spotlight');
+            setTimeout(function () {
+              waitlistCardEl.classList.remove('waitlist-spotlight');
+            }, 1800);
+          }
           if (confirmedCard && confirmedCard.classList.contains('hidden') && nameInput) {
             setTimeout(function () {
               nameInput.focus({ preventScroll: true });
@@ -1958,7 +2251,40 @@
         showConfirmedInPageCard(savedMember);
       }
 
+      const successBubblesLayer = document.getElementById('success-bubbles-layer');
+      function spawnSuccessBubbles() {
+        if (!successBubblesLayer || prefersReducedMotion()) return;
+        successBubblesLayer.innerHTML = '';
+        const count = window.innerWidth < 640 ? 10 : 16;
+        for (let i = 0; i < count; i++) {
+          const b = document.createElement('span');
+          const size = Math.round(10 + Math.random() * 20);
+          const left = Math.round(6 + Math.random() * 88);
+          const dur = (4.8 + Math.random() * 3.6).toFixed(2);
+          const delay = (Math.random() * 2.2).toFixed(2);
+          const drift = Math.round((Math.random() - 0.5) * 44);
+          const isGold = i % 2 === 0;
+          b.className = 'success-bubble';
+          b.style.width = size + 'px';
+          b.style.height = size + 'px';
+          b.style.left = left + '%';
+          b.style.setProperty('--dur', dur + 's');
+          b.style.setProperty('--delay', delay + 's');
+          b.style.setProperty('--drift-x', drift + 'px');
+          b.style.background = isGold
+            ? 'radial-gradient(circle at 30% 30%, rgba(253, 230, 138, 0.35), rgba(212, 160, 36, 0.08))'
+            : 'radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.32), rgba(16, 185, 129, 0.06))';
+          successBubblesLayer.appendChild(b);
+        }
+      }
+
+      function clearSuccessBubbles() {
+        if (successBubblesLayer) successBubblesLayer.innerHTML = '';
+      }
+
       function fireCelebrationConfetti() {
+        triggerCanvasCelebration();
+        spawnSuccessBubbles();
         if (prefersReducedMotion() || typeof window.confetti !== 'function') return;
         try {
           window.confetti({
@@ -2019,6 +2345,7 @@
           cancelAnimationFrame(verifyRafId);
           verifyRafId = null;
         }
+        clearSuccessBubbles();
         verifyModal.classList.remove('is-open');
         document.body.style.overflow = '';
       }
