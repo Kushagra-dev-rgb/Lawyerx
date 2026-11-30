@@ -35,7 +35,7 @@ app = FastAPI(title="Lawyerx API", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Lock to your live Netlify/Cloudflare domain before launch
+    allow_origins=["https://lwxyerup.netlify.app/"],  # Lock to your live Netlify/Cloudflare domain before launch
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
